@@ -1,15 +1,21 @@
 import { useOrder } from "../DataContext/OrderContext";
 import { Armchair, CircleX} from "lucide-react";
+import { useLocation } from "react-router-dom";
 
 function TablePickerPilihan(){
 
     const {mejaTerpilih , setMejaTerpilih} = useOrder();
     const {setLantaiMejaTerpilih} = useOrder();
 
+    const location = useLocation();
+
     return(
         <section className={`
             flex rounded-2xl m-2 p-2 px-5
-            ${mejaTerpilih === 0 ? "bg-green-900 justify-center" : "bg-green-700 justify-between"}
+            ${mejaTerpilih === 0 ? 
+                `bg-green-900 justify-center` : 
+                `bg-green-700 justify-between ${location.pathname === "/" ? "justify-between" : "justify-center"}`
+            }
         `}>
             <div className="flex items-center">
                 <Armchair height={50} width={40}/>
@@ -19,7 +25,7 @@ function TablePickerPilihan(){
                     `Meja ${mejaTerpilih}`}
                 </p>
             </div>
-            {mejaTerpilih !== 0 && 
+            {mejaTerpilih !== 0 &&  location.pathname === "/" &&
                 <button 
                     className="
                         text-xs rounded-xl 

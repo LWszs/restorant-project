@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import TableListSemua from '../TablePicker/TableListSemua';
 import axios from 'axios';
 import FoodQueue from './FoodQueue';
-import TableQueue from './TableQueue';
+import TableQueue from '../TablePicker/TableQueue';
 
 
 function QueueFooter({setRefresh,refresh,QueueHeader,Footer,mejaTerpilih,lantaiMejaTerpilih}){

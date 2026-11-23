@@ -10,7 +10,7 @@ function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
 
     /* LANJUT KE TAHAP PEMILILHAN MEJA */
     function next(){
-        navigate('/TablePicker');
+        navigate('/Payment');
     }
 
     return(

@@ -1,9 +1,8 @@
-import { Outlet } from "react-router-dom";
 import { QrCode, CreditCard, Banknote } from 'lucide-react';
 import { useOrder } from "../DataContext/OrderContext";
-import PaymentQueue from "../FoodQueue/PaymentQueue";
+import PaymentQueue from "./PaymentQueue.jsx"
 
-function PaymentLayout(){
+function Payment(){
 
     /* STYLE */
     const styleContainer = "bg-gray-200 rounded-lg p-3 text-black-green flex flex-col gap-2";
@@ -40,7 +39,6 @@ function PaymentLayout(){
 
     return(
         <main className="p-2 flex flex-col gap-2 font-bold">
-            <Outlet/>
 
             <section className={`${styleContainer} h-[40vh] min-h-0`}>
                 <h2>Rincian Pesanan</h2>
@@ -68,4 +66,4 @@ function PaymentLayout(){
     );
 }
 
-export default PaymentLayout;
+export default Payment;

@@ -1,7 +1,7 @@
 import EmployeeLayout from './Layout/EmployeeLayout.jsx';
 import InsideLayout from './Layout/InsideLayout.jsx';
 import TablePicker from './TablePicker/TablePicker.jsx';
-import PaymentLayout from './Layout/PaymentLayout.jsx';
+import Payment from "./Payment/Payment.jsx";
 import Login from './Login/Login.jsx';
 import Profile from './Profile.jsx';
 import {Routes,Route} from 'react-router-dom'
@@ -18,10 +18,7 @@ function App(){
       <Route element={<EmployeeLayout/>}>
         <Route index element={<TablePicker/>}/>
         <Route path='/FoodOrder' element={<FoodOrder/>}/>
-      {/*  <Route element={<PaymentLayout/>}>
-          
-        </Route> */}
-
+        <Route path='/Payment' element={<Payment/>}/>
       </Route>
       
       <Route element={<InsideLayout/>}>
