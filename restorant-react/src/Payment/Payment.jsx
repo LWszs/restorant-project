@@ -1,6 +1,7 @@
 import { QrCode, CreditCard, Banknote } from 'lucide-react';
 import { useOrder } from "../DataContext/OrderContext";
 import PaymentQueue from "./PaymentQueue.jsx"
+import { useState } from 'react';
 
 function Payment(){
 
@@ -15,13 +16,27 @@ function Payment(){
     ];
 
     /* ORDER DATA*/
-    const {orderData , setOrderData} = useOrder();
+    const {orderData} = useOrder();
+
+    /* STATE PEMBAYARAN */
+    const [pembayaran ,setPembayaran] = useState("Qris");
 
     /* RENDER LIST */
     const renderButtonPembayaran = listButtonPembayaran.map((button) =>{
         return(
             <li key={button.label}>
-                <button className="flex flex-col items-center bg-black-green text-white p-1 px-3 rounded-2xl">
+                <button 
+                    className={`
+                        flex flex-col items-center 
+                        bg-black-green text-white 
+                        p-1 px-3 rounded-2xl
+                        hover:scale-105 active:scale-110
+                        ${pembayaran === button.label ? "scale-110" : ""}
+                    `}
+                    onClick={() =>{
+                        setPembayaran(button.label);
+                    }}
+                >
                     <button.icon/>{button.label}
                 </button>
             </li>
@@ -49,6 +64,7 @@ function Payment(){
             </section>
                 
             <section className={`${styleContainer}`}>
+
                 <h2>Metode Pembayaran</h2>
                 
                 <hr />
@@ -56,8 +72,14 @@ function Payment(){
                 <ul className="flex justify-around">
                     {renderButtonPembayaran}
                 </ul>
-            </section>
+                {pembayaran === "Qris" &&
+                    <section>
 
+                    </section>
+                }
+
+            </section>
+            
             <section>
 
             </section>

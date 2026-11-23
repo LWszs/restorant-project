@@ -27,7 +27,7 @@ function QueueFooter({setRefresh,refresh,QueueHeader,Footer,mejaTerpilih,lantaiM
     /* MERESET/MENGHAPUS SEMUA ORDER YANG SUDAH DI ORDER */
     async function resetOrder(){
         try{
-            await axios.delete('/api/order/resetOrder');
+            await axios.delete('/api/orderCart/resetOrder');
             setRefresh(!refresh);
             setTotalPrice(0);
         }

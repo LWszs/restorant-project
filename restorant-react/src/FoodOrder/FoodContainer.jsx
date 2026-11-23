@@ -48,7 +48,7 @@ function FoodContainer({product_id,product_name,product_price,product_img,setRef
     /* MEMESAN MAKANAN */
     async function order(newQuantity){
         try{
-            const response = await axios.post('/api/order/postOrder',{
+            const response = await axios.post('/api/orderCart/postOrder',{
                 orderCart_product : product_id,
                 orderCart_quantity : newQuantity,
             })

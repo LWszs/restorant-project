@@ -1,16 +1,23 @@
 import { ShoppingCart , Loader2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import FormatLengkap from "../reusable/RupiahFormat";
+import { useOrder } from "../DataContext/OrderContext";
 
 
 function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
 
     /* NAVIGATE */
     const navigate = useNavigate();
+    const {dineIn} = useOrder();
 
     /* LANJUT KE TAHAP PEMILILHAN MEJA */
     function next(){
-        navigate('/Payment');
+        if (dineIn){
+            
+        }
+        else{
+            navigate('/Payment');
+        }
     }
 
     return(

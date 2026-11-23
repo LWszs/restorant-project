@@ -61,7 +61,7 @@ function FoodQueue({orderCart_id,orderCart_quantity,product_name,product_img,pro
     /* FETCH DATA DB UNTUK MENGGANTI QUANTITY*/
     async function changeQuantity(newQuantity){
         try{
-            const response = await axios.patch(`/api/order/addOrder/${orderCart_id}`,{
+            const response = await axios.patch(`/api/orderCart/addOrder/${orderCart_id}`,{
                 orderCart_quantity : newQuantity,
             })
             setRefresh(prev => !prev);
@@ -74,7 +74,7 @@ function FoodQueue({orderCart_id,orderCart_quantity,product_name,product_img,pro
 
     async function cancel(){
         try{
-            const respone = await axios.delete(`/api/order/deleteOrder/${orderCart_id}`);
+            const respone = await axios.delete(`/api/orderCart/deleteOrder/${orderCart_id}`);
             setRefresh(prev => !prev);
         }
         catch(error){

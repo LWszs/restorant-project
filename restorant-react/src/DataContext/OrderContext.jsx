@@ -22,8 +22,8 @@ export function OrderProvider({children}) {
     useEffect(() =>{
         const orderFetch = async() =>{
             try{
-                const responseOrder = await axios.get('/api/order/getAllOrder');
-                const responseTotal = await axios.get('/api/order/getTotalPrice');
+                const responseOrder = await axios.get('/api/orderCart/getAllOrder');
+                const responseTotal = await axios.get('/api/orderCart/getTotalPrice');
                 setOrderData(responseOrder.data)
                 setTotalPrice(responseTotal.data[0].totalPriceOrder);
                 setBufferingTotal(false)

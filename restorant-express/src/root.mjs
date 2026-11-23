@@ -4,7 +4,7 @@ import http from "http";
 import {Server} from "socket.io";
 import employeeRouter from './routes/employee.mjs';
 import product from './routes/product.mjs';
-import order from './routes/order.mjs';
+import orderCart from './routes/orderCart.mjs';
 import session from "express-session";
 import passport from "passport";
 import "./stratergy/stratergy.mjs";
@@ -50,7 +50,7 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(employeeRouter);
 app.use(product);
-app.use(order);
+app.use(orderCart);
 app.use(meja);
 
 io.on("connection", (socket) => {

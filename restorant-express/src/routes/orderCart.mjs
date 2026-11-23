@@ -2,9 +2,9 @@ import {Router} from 'express';
 import isAuthenticated from '../utils/middleware.mjs';
 import pool from '../db.mjs';
 
-const order = Router();
+const orderCart = Router();
 
-order.post('/api/order/postOrder', isAuthenticated , async(request,respond)=>{
+orderCart.post('/api/orderCart/postOrder', isAuthenticated , async(request,respond)=>{
     try{
         let {orderCart_product,orderCart_quantity} = request.body;
         const employee_id = request.user.employee_id;
@@ -23,7 +23,7 @@ order.post('/api/order/postOrder', isAuthenticated , async(request,respond)=>{
     }
 });
 
-order.get('/api/order/getAllOrder', isAuthenticated , async(request,respond)=>{
+orderCart.get('/api/orderCart/getAllOrder', isAuthenticated , async(request,respond)=>{
     try{
         const employee_id = request.user.employee_id;
         const query = "SELECT * FROM orderCart_view WHERE orderCart_employee = ?";
@@ -35,7 +35,7 @@ order.get('/api/order/getAllOrder', isAuthenticated , async(request,respond)=>{
     }
 });
 
-order.delete('/api/order/resetOrder', isAuthenticated, async(request,respond) =>{
+orderCart.delete('/api/orderCart/resetOrder', isAuthenticated, async(request,respond) =>{
     try{
         const employee_id = request.user.employee_id;
         const query = "DELETE FROM orderCart WHERE orderCart_employee = ?";
@@ -47,7 +47,7 @@ order.delete('/api/order/resetOrder', isAuthenticated, async(request,respond) =>
     }
 });
 
-order.patch('/api/order/addOrder/:id', isAuthenticated, async(request,respond) =>{
+orderCart.patch('/api/orderCart/addOrder/:id', isAuthenticated, async(request,respond) =>{
     try{
         const id = request.params.id;
         const {orderCart_quantity} = request.body;
@@ -64,7 +64,7 @@ order.patch('/api/order/addOrder/:id', isAuthenticated, async(request,respond) =
     }
 });
 
-order.delete('/api/order/deleteOrder/:id', isAuthenticated, async(request,respond) =>{
+orderCart.delete('/api/orderCart/deleteOrder/:id', isAuthenticated, async(request,respond) =>{
     try{
         const id = request.params.id;
         const queryDelete = "DELETE FROM orderCart WHERE orderCart_id = ?";
@@ -76,7 +76,7 @@ order.delete('/api/order/deleteOrder/:id', isAuthenticated, async(request,respon
     }
 })
 
-order.get('/api/order/getTotalPrice' , isAuthenticated , async(request,respond) =>{
+orderCart.get('/api/orderCart/getTotalPrice' , isAuthenticated , async(request,respond) =>{
     try{
         const employee_id = request.user.employee_id;
         const querySearch = "SELECT (SUM(total_price)) AS totalPriceOrder FROM orderCart_view WHERE orderCart_employee = ?"
@@ -88,4 +88,4 @@ order.get('/api/order/getTotalPrice' , isAuthenticated , async(request,respond) 
     }
 })
 
-export default order;
+export default orderCart;
