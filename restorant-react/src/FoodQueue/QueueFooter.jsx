@@ -1,6 +1,7 @@
 import { useOrder } from '../DataContext/OrderContext';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import TableListSemua from '../TablePicker/TableListSemua';
 import axios from 'axios';
 import FoodQueue from './FoodQueue';
 import TableQueue from './TableQueue';
@@ -44,7 +45,7 @@ function QueueFooter({setRefresh,refresh,QueueHeader,Footer,mejaTerpilih,lantaiM
         );
     });
 
-    const tableList = dataMeja.map(meja =>{
+    const tableListTerpilih = dataMeja.filter( (meja) => { return meja.meja_id === mejaTerpilih}).map((meja) =>{
         return(
             <li key={meja.meja_id}>
                 <TableQueue {...meja}/>
@@ -71,10 +72,14 @@ function QueueFooter({setRefresh,refresh,QueueHeader,Footer,mejaTerpilih,lantaiM
                     bg-gray-200 sm:hidden h-50 overflow-y-auto transition-all duration-800 ${expand ? "max-h-100" : "max-h-0"} border border-green-700
                 `}
             >
-                {location.pathname === "/"  ? tableList : orderList}
+                {location.pathname !== "/" ? orderList : 
+                    mejaTerpilih === 0 ? <TableListSemua/>  : tableListTerpilih
+                }
             </ul>
             <ul className="hidden bg-gray-200 sm:block flex-1 overflow-y-auto">
-                {location.pathname === "/" ? tableList : orderList}
+                {location.pathname !== "/" ? orderList : 
+                    mejaTerpilih === 0 ? <TableListSemua/>  : tableListTerpilih
+                }
             </ul>
 
             <Footer 

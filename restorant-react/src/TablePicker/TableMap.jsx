@@ -4,7 +4,7 @@ import useTableFunction from './useTableFunction';
 function TableMap(props){
 
     const {meja_id , meja_status , meja_jumlahKursi} = props
-    const {peraturanStatus , peraturanMejaTerpilih , click , warnaMeja} = useTableFunction(props);
+    const {peraturanMejaTerpilih , peraturanStatus , click , warnaMeja} = useTableFunction(props);
 
     return(
 
@@ -12,7 +12,8 @@ function TableMap(props){
             className={`
                 w-full h-full relative
                 flex flex-col justify-center items-center border rounded-xl cursor-pointer
-                ${peraturanStatus ? "opacity-70" : "hover:scale-110 active:scale-100"} 
+                hover:scale-110 active:scale-100
+                ${peraturanMejaTerpilih ? `scale-120 outline-2 ${peraturanStatus ? "outline-red-900" : "outline-black-green"}` : ""}
                 ${warnaMeja()}
             `}
             onClick={click}

@@ -27,4 +27,6 @@ meja.patch("/api/meja/UpdateStatus" , isAuthenticated , async (requst , respond)
     }
 })
 
+
+
 export default meja;

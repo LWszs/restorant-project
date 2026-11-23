@@ -1,4 +1,4 @@
-function ListTableFunction({meja_id,meja_lantai,meja_status,setMejaTerpilih,mejaTerpilih,setLantaiMejaTerpilih}){
+function useTableFunction({meja_id,meja_lantai,meja_status,setMejaTerpilih,mejaTerpilih,setLantaiMejaTerpilih}){
 
     /* PERATURAN UNTUK STYLE */
     const peraturanStatus = meja_status === "Terisi";
@@ -6,15 +6,13 @@ function ListTableFunction({meja_id,meja_lantai,meja_status,setMejaTerpilih,meja
 
     /* MEJA CLICK */
     function click(){
-        if (!peraturanStatus){
-            setMejaTerpilih(meja_id);
-            setLantaiMejaTerpilih(meja_lantai);
-        }
+        setMejaTerpilih(meja_id);
+        setLantaiMejaTerpilih(meja_lantai);
     }
 
     function warnaMeja(){
         if (peraturanStatus){
-            return "bg-red-700 text-black";
+            return "bg-red-600 opacity-80 text-black";
         }
         else if (peraturanMejaTerpilih){
             return "bg-black-green text-support scale-105"
@@ -27,4 +25,4 @@ function ListTableFunction({meja_id,meja_lantai,meja_status,setMejaTerpilih,meja
     return {peraturanStatus , peraturanMejaTerpilih , click , warnaMeja}
 }
 
-export default ListTableFunction;
+export default useTableFunction;

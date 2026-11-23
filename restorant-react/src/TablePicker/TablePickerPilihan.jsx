@@ -1,25 +1,41 @@
 import { useOrder } from "../DataContext/OrderContext";
-import { Armchair} from "lucide-react";
+import { Armchair, CircleX} from "lucide-react";
 
 function TablePickerPilihan(){
 
     const {mejaTerpilih , setMejaTerpilih} = useOrder();
-    const {lantaiMejaTerpilih , setLantaiMejaTerpilih} = useOrder();
+    const {setLantaiMejaTerpilih} = useOrder();
 
     return(
         <section className={`
-            flex gap-2 justify-center rounded-2xl m-2
-            ${mejaTerpilih === 0 ? "bg-green-900" : "bg-green-700"}
+            flex rounded-2xl m-2 p-2 px-5
+            ${mejaTerpilih === 0 ? "bg-green-900 justify-center" : "bg-green-700 justify-between"}
         `}>
-            <Armchair height={50} width={40}/>
-            <div>
-                <p>Lokasi</p>
+            <div className="flex items-center">
+                <Armchair height={50} width={40}/>
                 <p>
                     {mejaTerpilih === 0 ? 
                     "Meja Belum Terpilih" : 
-                    `Meja ${mejaTerpilih} (${lantaiMejaTerpilih})`}
+                    `Meja ${mejaTerpilih}`}
                 </p>
             </div>
+            {mejaTerpilih !== 0 && 
+                <button 
+                    className="
+                        text-xs rounded-xl 
+                        m-2 p-1 
+                        bg-black-green text-red-400 
+                        hover:scale-105 active:scale-110
+                    "
+                    onClick={() =>{
+                        setLantaiMejaTerpilih(0);
+                        setMejaTerpilih(0);
+                    }}
+                >
+                    <CircleX className="inline w-4"/> cancel
+                </button>
+            }
+            
         </section>
     );
 }
