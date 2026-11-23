@@ -11,7 +11,7 @@ function TableListSemua(){
         if (status === "Tersedia"){
             return "text-black";
         }
-        else if (status === "Terisi"){
+        else if (status === "Terpilih"){
             return "text-black-green";
         }
         else{
