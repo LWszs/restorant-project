@@ -1,9 +1,9 @@
-import { useOrder } from "../DataContext/OrderContext";
+import { useMeja } from "../DataContext/MejaContext";
 
 
 function TableListSemua(){
 
-    const {dataMeja} = useOrder();
+    const {dataMeja} = useMeja();
     const styleTh = "p-2"
 
     function warnaCek(status){

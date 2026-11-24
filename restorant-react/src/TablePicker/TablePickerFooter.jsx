@@ -1,12 +1,12 @@
 import { useNavigate } from "react-router-dom";
-import { useOrder } from "../DataContext/OrderContext";
+import { useMeja } from "../DataContext/MejaContext";
 import axios from 'axios';
 
 
 function TablePickerFooter({mejaTerpilih,setErrorTidakPilih}){
 
     const navigate = useNavigate();
-    const {refreshMeja , setRefreshMeja} = useOrder();
+    const {refreshMeja , setRefreshMeja} = useMeja();
 
     async function order(){
         if (mejaTerpilih !== 0){

@@ -1,10 +1,10 @@
 import { useEffect } from "react";
-import { useOrder } from "../DataContext/OrderContext";
 import { useNavigate } from "react-router-dom";
+import { useMeja } from "../DataContext/MejaContext";
 
 function cekPage(pageNow){
 
-    const {page } = useOrder();
+    const {page } = useMeja();
     const navigate = useNavigate();
 
     useEffect(() =>{

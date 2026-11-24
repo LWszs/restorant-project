@@ -7,14 +7,15 @@ import QueueFooter from "../FoodQueue/QueueFooter.jsx";
 import FoodOrderQueueHeader from "./FoodOrderQueueHeader.jsx";
 import axios from "axios";
 import cekPage from "../reusable/cekPage.jsx";
+import { useMeja } from "../DataContext/MejaContext.jsx";
 
 
 function FoodOrder(){
 
     useAuth();
 
-    const {dineIn , setDineIn} = useOrder();
-    const {mejaTerpilih} = useOrder();
+    const {dineIn , setDineIn} = useMeja();
+    const {mejaTerpilih} = useMeja();
     cekPage(dineIn);
 
 

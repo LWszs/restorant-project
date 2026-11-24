@@ -1,4 +1,5 @@
 import { useOrder } from '../DataContext/OrderContext';
+import { useMeja } from '../DataContext/MejaContext';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import TableListSemua from '../TablePicker/TableListSemua';
@@ -16,7 +17,7 @@ function QueueFooter({setRefresh,refresh,QueueHeader,Footer,mejaTerpilih,lantaiM
 
     /* CONTEXT ORDER */
     const {orderData} = useOrder();
-    const {dataMeja} = useOrder();
+    const {dataMeja} = useMeja();
 
     const {bufferingTotal , setBufferingTotal} = useOrder();
     const {totalPrice , setTotalPrice} = useOrder();

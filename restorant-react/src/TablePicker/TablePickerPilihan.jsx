@@ -1,11 +1,11 @@
-import { useOrder } from "../DataContext/OrderContext";
 import { Armchair, CircleX} from "lucide-react";
 import { useLocation } from "react-router-dom";
+import { useMeja } from "../DataContext/MejaContext";
 
 function TablePickerPilihan(){
 
-    const {mejaTerpilih , setMejaTerpilih} = useOrder();
-    const {setLantaiMejaTerpilih} = useOrder();
+    const {mejaTerpilih , setMejaTerpilih} = useMeja();
+    const {setLantaiMejaTerpilih} = useMeja();
 
     const location = useLocation();
 

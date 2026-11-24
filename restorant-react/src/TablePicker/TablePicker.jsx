@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { useOrder } from "../DataContext/OrderContext";
 import {TransformWrapper , TransformComponent} from "react-zoom-pan-pinch";
 import { ZoomIn, ZoomOut, ZoomOutIcon } from "lucide-react";
+import { useMeja } from "../DataContext/MejaContext.jsx";
 
 
 
@@ -22,16 +23,16 @@ function TablePicker(){
     const STYLEZOOM = "cursor-pointer hover:scale-110 active:scale-100";
 
     /* VARIABEL PENYIMPAN DATA */
-    const {dataMeja} = useOrder();
-    const {tampilMeja , setTampilMeja} = useOrder();
+    const {dataMeja} = useMeja();
+    const {tampilMeja , setTampilMeja} = useMeja();
 
     const [buttonTampilanTable , setButtonTampilanTable] = useState("Table Map");
 
-    const {setRefresh} = useOrder();
-    const {mejaTerpilih , setMejaTerpilih} = useOrder();
-    const {lantaiMejaTerpilih , setLantaiMejaTerpilih} = useOrder();
-    const {setPage} = useOrder();
-    const {setDineIn} = useOrder();
+    const {setRefresh} = useMeja();
+    const {mejaTerpilih , setMejaTerpilih} = useMeja();
+    const {lantaiMejaTerpilih , setLantaiMejaTerpilih} = useMeja();
+    const {setPage} = useMeja();
+    const {setDineIn} = useMeja();
 
     const [lantaiPilih , setLantaiPilih] = useState("Lantai 1");
 

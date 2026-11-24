@@ -2,10 +2,11 @@ import { Trash , Info } from "lucide-react";
 import FoodDetailButton from "../FoodQueue/FoodDetailButton";
 import { useOrder } from "../DataContext/OrderContext";
 import TablePickerPilihan from "../TablePicker/TablePickerPilihan";
+import { useMeja } from "../DataContext/MejaContext";
 
 function FoodOrderQueueHeader({resetOrder,setExpand,expand}){
 
-    const {dineIn} = useOrder();
+    const {dineIn} = useMeja();
     const {infoFoodOrder} = useOrder();
 
     return(

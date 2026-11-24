@@ -1,9 +1,9 @@
 import {useState} from 'react'
 import {Trash2, RotateCcw, Grid , Package} from 'lucide-react';
 import {NavLink , useNavigate,Link} from 'react-router-dom'
-import { useOrder } from '../DataContext/OrderContext.jsx';
 import { useLocation } from 'react-router-dom';
 import LogOutReuse from '../reusable/LogOutReuse.jsx'
+import { useMeja } from '../DataContext/MejaContext.jsx';
 
 function HeaderEmployee(){
 
@@ -20,10 +20,10 @@ function HeaderEmployee(){
     const [showProfile,setShowProfile] = useState(false);
     const [hamburgerActive , setHamburgerActive] = useState(false);
 
-    const {setDineIn} = useOrder();
-    const {setMejaTerpilih} = useOrder();
-    const {setLantaiMejaTerpilih} = useOrder();
-    const {page , setPage} = useOrder();
+    const {setDineIn} = useMeja();
+    const {setMejaTerpilih} = useMeja();
+    const {setLantaiMejaTerpilih} = useMeja();
+    const {page , setPage} = useMeja();
 
     const location = useLocation();
 

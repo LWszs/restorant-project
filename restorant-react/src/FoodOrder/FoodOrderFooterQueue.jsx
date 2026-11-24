@@ -5,6 +5,7 @@ import { useOrder } from "../DataContext/OrderContext";
 import axios from "axios";
 import { useState } from "react";
 import { useEffect } from "react";
+import { useMeja } from "../DataContext/MejaContext";
 
 
 function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
@@ -13,8 +14,8 @@ function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
     const navigate = useNavigate();
 
     /* USE ORDER */
-    const {dineIn} = useOrder();
-    const {mejaTerpilih} = useOrder();
+    const {dineIn} = useMeja();
+    const {mejaTerpilih} = useMeja();
     const {infoFoodOrder,setInfoFoodOrder} = useOrder();
     const {refresh,setRefresh} = useOrder();
     
