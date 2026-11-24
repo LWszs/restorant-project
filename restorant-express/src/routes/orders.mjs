@@ -99,7 +99,6 @@ orders.post( '/api/order/orderAdd' , isAuthenticated , async(request , respond)=
     catch(error){
         await connection.rollback();
         respond.sendStatus(500);
-        console.log(error)
     }
     finally{
         connection.release();
