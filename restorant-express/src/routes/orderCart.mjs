@@ -1,6 +1,7 @@
 import {Router} from 'express';
 import isAuthenticated from '../utils/middleware.mjs';
 import pool from '../db.mjs';
+import { Connection } from 'mysql2';
 
 const orderCart = Router();
 
@@ -48,16 +49,22 @@ orderCart.delete('/api/orderCart/resetOrder', isAuthenticated, async(request,res
 });
 
 orderCart.patch('/api/orderCart/addOrder/:id', isAuthenticated, async(request,respond) =>{
-    try{
-        const id = request.params.id;
-        const {orderCart_quantity} = request.body;
-        const employee_id = request.user.employee_id;
-        const queryUpdate = "UPDATE orderCart SET orderCart_quantity = ? WHERE orderCart_id = ? AND orderCart_employee = ?";
-        await pool.query(queryUpdate,[orderCart_quantity,id,employee_id]);
+    const id = request.params.id;
+    const {orderCart_quantity} = request.body;
+    const employee_id = request.user.employee_id;
 
-        const queryDelete = "DELETE FROM orderCart WHERE orderCart_quantity <= ?";
-        await pool.query(queryDelete,[0]);
+    try{
+
+        if (orderCart_quantity <= 0){
+            const queryDelete = "DELETE FROM orderCart WHERE orderCart_id = ? && orderCart_employee = ?"
+            await pool.query(queryDelete , [id,employee_id]);
+        }
+        else{
+            const queryUpdate = "UPDATE orderCart SET orderCart_quantity = ? WHERE orderCart_id = ? && orderCart_employee = ?";
+            await pool.query(queryUpdate, [orderCart_quantity , id , employee_id]);
+        }
         return respond.sendStatus(200);
+
     }
     catch(error){
         return respond.sendStatus(400);

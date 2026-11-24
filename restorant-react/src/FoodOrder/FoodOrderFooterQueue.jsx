@@ -2,23 +2,65 @@ import { ShoppingCart , Loader2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import FormatLengkap from "../reusable/RupiahFormat";
 import { useOrder } from "../DataContext/OrderContext";
+import axios from "axios";
+import { useState } from "react";
+import { useEffect } from "react";
 
 
 function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
 
     /* NAVIGATE */
     const navigate = useNavigate();
+
+    /* USE ORDER */
     const {dineIn} = useOrder();
+    const {mejaTerpilih} = useOrder();
+    const {infoFoodOrder,setInfoFoodOrder} = useOrder();
+    const {refresh,setRefresh} = useOrder();
+    
+    /* TOMBOL ORDER KERJA */
+    const [submit , setSubmit] = useState(false);
+    const [buefferingSubmit , setBufferingSubmit] = useState(false);
 
     /* LANJUT KE TAHAP PEMILILHAN MEJA */
-    function next(){
+    async function next(){
         if (dineIn){
-            
+            try{
+                setSubmit(true);
+                setBufferingSubmit(true);
+                const orderAdd = await axios.post("/api/order/orderAdd", {
+                    meja_id : mejaTerpilih
+                });
+                setInfoFoodOrder("Tampilkan True");
+                setRefresh(!refresh);          
+            }
+            catch(error){
+                console.log(error)
+                setInfoFoodOrder('Tampilkan False');
+                setBufferingSubmit(false);
+                setSubmit(false);
+            }
         }
         else{
             navigate('/Payment');
         }
     }
+
+    useEffect(() =>{
+
+        if (infoFoodOrder !== "Tampilkan True") return;
+
+        const timer = setTimeout(() =>{
+            setInfoFoodOrder(false);
+            navigate("/");
+        },2000)
+
+        return(() =>{
+            clearTimeout(timer);
+            setInfoFoodOrder(false);
+        })
+
+    },[infoFoodOrder]);
 
     return(
         <footer className="bg-green-800 text-white flex justify-between items-center p-2">
@@ -33,10 +75,15 @@ function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
                     </p>
                 </div>
             }
-            <button onClick={next} className="
-                cursor-pointer hover:opacity-70 active:opacity-50
-            ">
-                <ShoppingCart />
+            <button 
+                onClick={next} 
+                disabled={submit}
+                className="
+                    disabled:cursor-not-allowed disabled:opacity-50
+                    cursor-pointer hover:opacity-70 active:opacity-50
+                "
+            >
+                {buefferingSubmit ? <Loader2 className="animate-spin"/> : <ShoppingCart/>}
             </button>
         </footer>
 );

@@ -12,6 +12,7 @@ import pool from './db.mjs'
 import MySQLStore from 'express-mysql-session';
 import rateLimit from 'express-rate-limit';
 import meja from './routes/meja.mjs';
+import orders from './routes/orders.mjs';
 
 
 dotenv.config();
@@ -52,6 +53,7 @@ app.use(employeeRouter);
 app.use(product);
 app.use(orderCart);
 app.use(meja);
+app.use(orders);
 
 io.on("connection", (socket) => {
     console.log("User terhubung:", socket.id);

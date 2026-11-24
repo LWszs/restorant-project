@@ -17,6 +17,7 @@ export function OrderProvider({children}) {
     const [dataMeja,setDataMeja] = useState([]);
     const [tampilMeja, setTampilMeja] = useState([]);
     const [refreshMeja , setRefreshMeja] = useState(false);
+    const [infoFoodOrder , setInfoFoodOrder] = useState(null);
 
     /* LANGSUNG MENGFETCH DAN MEMUNCULKAN ORDER JIKA TERSEDIA */
     useEffect(() =>{
@@ -66,7 +67,8 @@ export function OrderProvider({children}) {
                 page , setPage,
                 dataMeja , setDataMeja,
                 tampilMeja , setTampilMeja,
-                refreshMeja , setRefreshMeja
+                refreshMeja , setRefreshMeja,
+                infoFoodOrder , setInfoFoodOrder,
         }}>
             {children}
         </OrderContext.Provider>
