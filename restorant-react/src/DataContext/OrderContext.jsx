@@ -17,7 +17,7 @@ export function OrderProvider({children}) {
     const [dataMeja,setDataMeja] = useState([]);
     const [tampilMeja, setTampilMeja] = useState([]);
     const [refreshMeja , setRefreshMeja] = useState(false);
-    const [infoFoodOrder , setInfoFoodOrder] = useState(null);
+    const [infoFoodOrder , setInfoFoodOrder] = useState(false);
 
     /* LANGSUNG MENGFETCH DAN MEMUNCULKAN ORDER JIKA TERSEDIA */
     useEffect(() =>{
