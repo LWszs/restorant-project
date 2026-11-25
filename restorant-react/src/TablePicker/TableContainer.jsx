@@ -24,7 +24,6 @@ function TableContainer(props){
             className={`
                 flex flex-col justify-center shadow-sm text-black-green shadow-gray-800 rounded-2xl text-m w-30 gap-2 p-2 transition-all duration-500 cursor-pointer
                 hover:scale-110 active:scale-100
-                ${peraturanMejaTerpilih ? "scale-110" : ""}
                 ${warnaMeja()}
             `} 
             onClick={click}

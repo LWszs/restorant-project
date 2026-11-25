@@ -1,5 +1,14 @@
+import PaymentQueue from "../Payment/PaymentQueue";
 
-function TableQueue({meja_id,meja_status,meja_lantai,meja_jumlahKursi}){
+function TableQueue({meja_id,meja_status,meja_lantai,meja_jumlahKursi,dataOrderMeja}){
+
+    const orderListMeja = dataOrderMeja.map((order) =>{
+        return(
+            <li key={order.product_name}>
+                <PaymentQueue {...order}/>
+            </li>
+        );
+    })
 
     return(
 
@@ -39,7 +48,11 @@ function TableQueue({meja_id,meja_status,meja_lantai,meja_jumlahKursi}){
             {meja_status === "Terisi" && 
             
                 <section className="m-2 shadow-2xl bg-gray-100 rounded-2xl p-2 text-sm text-black-green">
-                    
+
+                    <ul className="flex flex-col gap-2">
+                        {orderListMeja}
+                    </ul>
+
                 </section>    
 
             }

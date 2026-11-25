@@ -1,7 +1,7 @@
 import { useOrder } from '../DataContext/OrderContext';
 import { useMeja } from '../DataContext/MejaContext';
 import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { data, useLocation } from 'react-router-dom';
 import TableListSemua from '../TablePicker/TableListSemua';
 import axios from 'axios';
 import FoodQueue from './FoodQueue';
@@ -17,6 +17,7 @@ function QueueFooter({setRefresh,refresh,QueueHeader,Footer,mejaTerpilih,lantaiM
 
     /* CONTEXT ORDER */
     const {orderData} = useOrder();
+    const {orderMeja} = useOrder();
     const {dataMeja} = useMeja();
 
     const {bufferingTotal , setBufferingTotal} = useOrder();
@@ -47,9 +48,12 @@ function QueueFooter({setRefresh,refresh,QueueHeader,Footer,mejaTerpilih,lantaiM
     });
 
     const tableListTerpilih = dataMeja.filter( (meja) => { return meja.meja_id === mejaTerpilih}).map((meja) =>{
+        const dataOrderMeja = orderMeja.filter((order) =>{
+            return order.orders_mejaId === meja.meja_id
+        })
         return(
             <li key={meja.meja_id}>
-                <TableQueue {...meja}/>
+                <TableQueue {...meja} dataOrderMeja={dataOrderMeja}/>
             </li>
         );
     });

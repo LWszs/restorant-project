@@ -6,7 +6,7 @@ import TableMap from "./TableMap.jsx";
 import useAuth from "../reusable/Auth.jsx";
 import { useEffect, useState } from "react";
 import {TransformWrapper , TransformComponent} from "react-zoom-pan-pinch";
-import { ZoomIn, ZoomOut, ZoomOutIcon } from "lucide-react";
+import { ZoomIn, ZoomOut} from "lucide-react";
 import { useMeja } from "../DataContext/MejaContext.jsx";
 
 

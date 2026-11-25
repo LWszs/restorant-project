@@ -15,7 +15,7 @@ function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
 
     /* USE ORDER */
     const {dineIn} = useMeja();
-    const {mejaTerpilih} = useMeja();
+    const {mejaTerpilih , setMejaTerpilih} = useMeja();
     const {infoFoodOrder,setInfoFoodOrder} = useOrder();
     const {refresh,setRefresh} = useOrder();
     
@@ -53,12 +53,14 @@ function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
 
         const timer = setTimeout(() =>{
             setInfoFoodOrder(false);
+            setMejaTerpilih(0);
             navigate("/");
         },2000)
 
         return(() =>{
             clearTimeout(timer);
             setInfoFoodOrder(false);
+            setMejaTerpilih(0);
         })
 
     },[infoFoodOrder]);

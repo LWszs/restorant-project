@@ -13,7 +13,7 @@ function TableMap(props){
                 w-full h-full relative
                 flex flex-col justify-center items-center border rounded-xl cursor-pointer
                 hover:scale-110 active:scale-100
-                ${peraturanMejaTerpilih ? `scale-120 outline-2 ${peraturanStatus ? "outline-red-900" : "outline-black-green"}` : ""}
+                ${peraturanMejaTerpilih ? `outline-2 ${peraturanStatus ? "outline-red-900" : "outline-black-green"}` : ""}
                 ${warnaMeja()}
             `}
             onClick={click}
