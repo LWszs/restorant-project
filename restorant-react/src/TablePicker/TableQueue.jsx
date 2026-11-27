@@ -1,14 +1,29 @@
 import PaymentQueue from "../Payment/PaymentQueue";
+import FormatLengkap from "../reusable/RupiahFormat";
 
 function TableQueue({meja_id,meja_status,meja_lantai,meja_jumlahKursi,dataOrderMeja}){
 
+    
+    const peraturan1 = dataOrderMeja.length >= 1;
+
+    const lenListOrder =  dataOrderMeja.length - 1;
+    const namaMakananTerkahir = peraturan1 ?  dataOrderMeja[lenListOrder].product_name : "";
     const orderListMeja = dataOrderMeja.map((order) =>{
         return(
-            <li key={order.product_name}>
+            <li 
+                key={order.orderItems_id} 
+                className={`
+                    ${namaMakananTerkahir === order.product_name ? "" : "border-b border-gray-300"}
+                `}
+            >
                 <PaymentQueue {...order}/>
             </li>
         );
-    })
+    });
+
+    const date = peraturan1 ? new Date(dataOrderMeja[0].orders_orderAt) : "";
+    const totalPrice = peraturan1 ? dataOrderMeja[0].orders_totalPrice : "";
+    const waktuOrder = date.toLocaleString("id-ID",{timeZone: "Asia/Jakarta"});
 
     return(
 
@@ -21,7 +36,10 @@ function TableQueue({meja_id,meja_status,meja_lantai,meja_jumlahKursi,dataOrderM
                     <p className="text-lg">
                         Status Meja
                     </p>
-                    <p className="bg-black-green text-white p-2 rounded-2xl">
+                    <p className={`
+                        p-2 rounded-2xl
+                        ${meja_status === "Terisi" ? "bg-red-600 text-black" : "bg-black-green text-support"}
+                    `}>
                         {meja_status}
                     </p>
 
@@ -47,12 +65,23 @@ function TableQueue({meja_id,meja_status,meja_lantai,meja_jumlahKursi,dataOrderM
 
             {meja_status === "Terisi" && 
             
-                <section className="m-2 shadow-2xl bg-gray-100 rounded-2xl p-2 text-sm text-black-green">
-
-                    <ul className="flex flex-col gap-2">
+                <section className="
+                    flex flex-col gap-2 h-[50vh]
+                    m-2 shadow-2xl bg-gray-100 rounded-2xl p-2 text-sm text-black-green
+                ">
+                    <header>
+                        <h2>
+                            Order At : {waktuOrder}
+                        </h2>
+                    </header>
+                    <hr/>
+                    <ul className="flex flex-col flex-1 overflow-y-auto">
                         {orderListMeja}
                     </ul>
-
+                    <hr />
+                    <footer>
+                        <p>Total Price :{FormatLengkap(totalPrice)}</p>
+                    </footer>
                 </section>    
 
             }

@@ -14,6 +14,13 @@ export function MejaProvider({children}) {
     const [tampilMeja, setTampilMeja] = useState([]);
     const [refreshMeja , setRefreshMeja] = useState(false);
 
+    function mencari1DataMeja(meja_id){
+        const data1Meja = dataMeja.find((meja) =>{
+            return meja.meja_id === meja_id
+        });
+        return data1Meja;
+    }
+
     /* FETCH DATA MEJA */
     useEffect(() => {
         const dataMeja = async() =>{
@@ -41,7 +48,8 @@ export function MejaProvider({children}) {
                 page , setPage,
                 dataMeja , setDataMeja,
                 tampilMeja , setTampilMeja,
-                refreshMeja , setRefreshMeja
+                refreshMeja , setRefreshMeja,
+                mencari1DataMeja
         }}>
             {children}
         </MejaContext.Provider>
