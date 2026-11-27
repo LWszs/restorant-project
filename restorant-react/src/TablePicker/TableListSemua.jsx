@@ -21,11 +21,13 @@ function TableListSemua(){
     }
 
     const listMejaSemua = dataMeja.map( (meja) => {
+        const date = new Date(meja.meja_orderAt);
+        const orderAt = date.toLocaleString("id-Id",{timeZone : "Asia/Jakarta"});
         return(
 
             <tr key={meja.meja_id} className="border-b border-gray-300">
                 <th className={`${styleTh}`}>{meja.meja_id}</th>
-                <th className={`${styleTh}`}>{meja.meja_orderAt === null ? "Belum Order" : ""}</th>
+                <th className={`${styleTh}`}>{meja.meja_orderAt === null ? "Belum Order" : orderAt}</th>
                 <th className={`${styleTh} ${warnaCek(meja.meja_status)}`}>{meja.meja_status}</th>
                 <th className={`${styleTh}`}>{meja.meja_jumlahKursi}</th>
             </tr>

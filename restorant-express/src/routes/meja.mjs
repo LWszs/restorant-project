@@ -18,8 +18,13 @@ meja.get("/api/meja/ambilSemuaData" , isAuthenticated ,async(request,respond)=>{
 meja.patch("/api/meja/UpdateStatus" , isAuthenticated , async (request , respond) => {
     try{
         let {meja_id} = request.body;
-        const query = "UPDATE meja SET meja_status = ? WHERE meja_id = ?";
-        await pool.query(query , ["Terisi",meja_id]);
+        const dateTimeNow = new Date();
+        const query = `
+            UPDATE meja 
+            SET meja_status = ? , meja_orderAt = ?
+            WHERE meja_id = ?
+        `;
+        await pool.query(query , ["Terisi", dateTimeNow ,meja_id]);
         respond.sendStatus(200);
     }
     catch(error){
@@ -40,10 +45,10 @@ meja.patch("/api/meja/deleteOrder" , isAuthenticated , async (request,respond) =
             return respond.sendStatus(404);
         }
         const queryUpdate = `
-            UPDATE meja SET meja_status = ?
+            UPDATE meja SET meja_status = ? , meja_orderAt = ?
             WHERE meja_id = ?
         `
-        await pool.query(queryUpdate, ["Tersedia",meja_id]);
+        await pool.query(queryUpdate, ["Tersedia", null ,meja_id]);
         return respond.sendStatus(200);
     }
     catch(error){
