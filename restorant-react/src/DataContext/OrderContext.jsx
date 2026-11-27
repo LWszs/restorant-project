@@ -21,7 +21,7 @@ export function OrderProvider({children}) {
             return order.orders_mejaId === meja_id
         });
         return dataOrderMeja;
-    }
+    };
 
     /* LANGSUNG MENGFETCH DAN MEMUNCULKAN ORDER JIKA TERSEDIA */
     useEffect(() =>{
