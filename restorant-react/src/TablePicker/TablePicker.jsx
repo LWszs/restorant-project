@@ -39,7 +39,7 @@ function TablePicker(){
     const liPenjelasan = [
         {label:"Tersedia" , style: "bg-gray-400"},
         {label:"Terpilih" , style: "bg-black-green"},
-        {label:"Terisi" , style: "bg-red-600"},
+        {label:"Terisi" , style: "bg-amber-500"},
     ];
 
 

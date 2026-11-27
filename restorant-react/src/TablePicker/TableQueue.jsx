@@ -38,7 +38,7 @@ function TableQueue({meja_id,meja_status,meja_lantai,meja_jumlahKursi,dataOrderM
                     </p>
                     <p className={`
                         p-2 rounded-2xl
-                        ${meja_status === "Terisi" ? "bg-red-600 text-black" : "bg-black-green text-support"}
+                        ${meja_status === "Terisi" ? "bg-amber-500 text-black" : "bg-black-green text-support"}
                     `}>
                         {meja_status}
                     </p>
