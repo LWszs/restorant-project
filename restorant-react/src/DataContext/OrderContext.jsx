@@ -16,6 +16,13 @@ export function OrderProvider({children}) {
     const {dataMeja} = useMeja();
     const [orderMeja , setOrderMeja] = useState([]);
 
+    function mencari1OrderMeja(meja_id){
+        const dataOrderMeja = orderMeja.filter((order) =>{
+            return order.orders_mejaId === meja_id
+        });
+        return dataOrderMeja;
+    }
+
     /* LANGSUNG MENGFETCH DAN MEMUNCULKAN ORDER JIKA TERSEDIA */
     useEffect(() =>{
         const orderCartFetch = async() =>{
@@ -74,7 +81,8 @@ export function OrderProvider({children}) {
                 refresh , setRefresh , 
                 totalPrice , setTotalPrice,
                 infoFoodOrder , setInfoFoodOrder,
-                orderMeja , setOrderMeja
+                orderMeja , setOrderMeja,
+                mencari1OrderMeja
         }}>
             {children}
         </OrderContext.Provider>

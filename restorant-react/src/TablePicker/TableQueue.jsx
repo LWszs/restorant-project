@@ -75,8 +75,19 @@ function TableQueue({meja_id,meja_status,meja_lantai,meja_jumlahKursi,dataOrderM
                         </h2>
                     </header>
                     <hr/>
-                    <ul className="flex flex-col flex-1 overflow-y-auto">
-                        {orderListMeja}
+                    <ul className={`
+                        flex flex-col flex-1 overflow-y-auto
+                        ${(lenListOrder + 1) <= 0 ? 
+                            "justify-center items-center" 
+                            : 
+                            ""
+                        }
+                    `}>
+                        {(lenListOrder + 1) > 0 ? 
+                            orderListMeja
+                            : 
+                            "Belum ada Pesanan"
+                        }
                     </ul>
                     <hr />
                     <footer>

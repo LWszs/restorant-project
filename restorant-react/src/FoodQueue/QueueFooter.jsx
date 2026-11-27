@@ -17,8 +17,8 @@ function QueueFooter({setRefresh,refresh,QueueHeader,Footer,mejaTerpilih,lantaiM
 
     /* CONTEXT ORDER */
     const {orderData} = useOrder();
-    const {orderMeja} = useOrder();
     const {dataMeja} = useMeja();
+    const {mencari1OrderMeja} = useOrder();
 
     const {bufferingTotal , setBufferingTotal} = useOrder();
     const {totalPrice , setTotalPrice} = useOrder();
@@ -48,9 +48,7 @@ function QueueFooter({setRefresh,refresh,QueueHeader,Footer,mejaTerpilih,lantaiM
     });
 
     const tableListTerpilih = dataMeja.filter( (meja) => { return meja.meja_id === mejaTerpilih}).map((meja) =>{
-        const dataOrderMeja = orderMeja.filter((order) =>{
-            return order.orders_mejaId === meja.meja_id
-        })
+        const dataOrderMeja = mencari1OrderMeja(meja.meja_id);
         return(
             <li key={meja.meja_id}>
                 <TableQueue {...meja} dataOrderMeja={dataOrderMeja}/>

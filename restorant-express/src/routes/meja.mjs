@@ -1,5 +1,5 @@
 import pool from "../db.mjs";
-import { Router } from "express";
+import { request, Router } from "express";
 import isAuthenticated from "../utils/middleware.mjs";
 
 const meja = Router();
@@ -15,9 +15,9 @@ meja.get("/api/meja/ambilSemuaData" , isAuthenticated ,async(request,respond)=>{
     }
 });
 
-meja.patch("/api/meja/UpdateStatus" , isAuthenticated , async (requst , respond) => {
+meja.patch("/api/meja/UpdateStatus" , isAuthenticated , async (request , respond) => {
     try{
-        let {meja_id} = requst.body;
+        let {meja_id} = request.body;
         const query = "UPDATE meja SET meja_status = ? WHERE meja_id = ?";
         await pool.query(query , ["Terisi",meja_id]);
         respond.sendStatus(200);
@@ -27,6 +27,29 @@ meja.patch("/api/meja/UpdateStatus" , isAuthenticated , async (requst , respond)
     }
 })
 
+meja.patch("/api/meja/deleteOrder" , isAuthenticated , async (request,respond) =>{
+    try{
+        const {meja_id} = request.body;
+        const queryCek = `
+            SELECT * FROM orderView
+            WHERE orders_mejaId = ?
+        `
+        const [row] = await pool.query(queryCek , [meja_id]);
 
+        if (row.length > 0 ){
+            return respond.sendStatus(404);
+        }
+        const queryUpdate = `
+            UPDATE meja SET meja_status = ?
+            WHERE meja_id = ?
+        `
+        await pool.query(queryUpdate, ["Tersedia",meja_id]);
+        return respond.sendStatus(200);
+    }
+    catch(error){
+        console.log(error);
+        respond.sendStatus(400);
+    }
+})
 
 export default meja;

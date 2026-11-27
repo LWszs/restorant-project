@@ -12,7 +12,7 @@ function useTableFunction({meja_id,meja_lantai,meja_status,setMejaTerpilih,mejaT
 
     function warnaMeja(){
         if (peraturanStatus){
-            return "bg-red-600 opacity-80 text-black";
+            return "bg-amber-500 opacity-80 text-black";
         }
         else if (peraturanMejaTerpilih){
             return "bg-black-green text-support scale-105"
