@@ -6,6 +6,7 @@ import Login from './Login/Login.jsx';
 import Profile from './Profile.jsx';
 import {Routes,Route} from 'react-router-dom'
 import FoodOrder from './FoodOrder/FoodOrder.jsx';
+import NotFound from './NotFound.jsx';
 
 function App(){
 
@@ -25,7 +26,7 @@ function App(){
         <Route path='/Profile' element={<Profile/>}/>
       </Route>
 
-
+      <Route path='*' element={<NotFound/>}/>
     </Routes>
 
   );
