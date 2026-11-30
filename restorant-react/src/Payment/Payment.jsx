@@ -2,11 +2,16 @@ import { QrCode, CreditCard, Banknote } from 'lucide-react';
 import { useOrder } from "../DataContext/OrderContext";
 import PaymentQueue from "./PaymentQueue.jsx"
 import { useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { useMeja } from '../DataContext/MejaContext.jsx';
 
 function Payment(){
 
     /* STYLE */
     const styleContainer = "bg-gray-200 rounded-lg p-3 text-black-green flex flex-col gap-2";
+
+    /* TYPE */
+    const { orderType , mejaId } = useParams();
 
     /* LIST OBJECT UNTUK DI RENDER */
     const listButtonPembayaran = [
@@ -15,8 +20,11 @@ function Payment(){
         {label:"Cash" , icon:Banknote}
     ];
 
-    /* ORDER DATA*/
-    const {orderData} = useOrder();
+    /* DATA ORDER */
+    const {mencari1OrderMeja , orderData} = useOrder();
+    
+    /* DATA MEJA */
+    const {setMejaTerpilih} = useMeja();
 
     /* STATE PEMBAYARAN */
     const [pembayaran ,setPembayaran] = useState("Qris");
@@ -41,15 +49,29 @@ function Payment(){
                 </button>
             </li>
         );
-    })
+    });
 
-    const renderOrder = orderData.map((order) =>{
-        return(
-            <li key={order.orderCart_id} className="border-b border-gray-400 p-2">
-                <PaymentQueue {...order}/>
-            </li>
-        );
-    })
+    function render(){
+        if (orderType === "DineIn"){
+            const orderMeja = mencari1OrderMeja(Number(mejaId));
+            return orderMeja.map((order) => (
+                <li key={order.orderItems_id}>
+                    <PaymentQueue {...order}/>
+                </li>
+            ));
+        }
+        else if (orderType === "TakeAway"){
+
+            return orderData.map((order) => (
+                <li key={order.orderCart_id}>
+                    <PaymentQueue {...order}/>
+                </li>
+            ));
+        }
+
+        return null
+
+    }
 
 
     return(
@@ -59,7 +81,7 @@ function Payment(){
                 <h2>Rincian Pesanan</h2>
                 <hr />
                 <ul className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col gap-2">
-                    {renderOrder}
+                    {render()}
                 </ul>
             </section>
                 

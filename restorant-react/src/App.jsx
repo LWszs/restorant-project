@@ -18,7 +18,7 @@ function App(){
       <Route element={<EmployeeLayout/>}>
         <Route index element={<TablePicker/>}/>
         <Route path='/FoodOrder' element={<FoodOrder/>}/>
-        <Route path='/Payment' element={<Payment/>}/>
+        <Route path='/Payment/:orderType/:mejaId?' element={<Payment/>}/>
       </Route>
       
       <Route element={<InsideLayout/>}>

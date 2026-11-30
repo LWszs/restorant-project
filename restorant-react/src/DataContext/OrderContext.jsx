@@ -12,8 +12,6 @@ export function OrderProvider({children}) {
     const [refresh , setRefresh] = useState(false);
     const [totalPrice , setTotalPrice] = useState(0);
     const [infoFoodOrder , setInfoFoodOrder] = useState(false);
-    const {mejaTerpilih} = useMeja();
-    const {dataMeja} = useMeja();
     const [orderMeja , setOrderMeja] = useState([]);
 
     function mencari1OrderMeja(meja_id){
@@ -42,36 +40,18 @@ export function OrderProvider({children}) {
 
     useEffect(() =>{
         const orderFetch = async() =>{
-            const cariMejaState = orderMeja.find(
-                item => item.orders_mejaId === mejaTerpilih
-            );
-
-            const cariDataMeja = dataMeja.find(
-                item => item.meja_id === mejaTerpilih
-            )
-            
-
-            if (mejaTerpilih <= 0) return
-
-            if (cariMejaState) return
-
-            if (cariDataMeja?.meja_status !== "Terisi") return
-
             try{
                 const response = await axios.get(`/api/order/getOrder`,{
-                    params : {type: "Dine In" , mejaId : mejaTerpilih}
+                    params : {type: "Dine In"}
                 });
-                setOrderMeja(prev =>[
-                    ...prev,
-                    ...response.data
-                ]);
+                setOrderMeja(response.data)
             }
             catch(error){
                 console.log(error)
             }
         }
         orderFetch();
-    },[mejaTerpilih])
+    },[])
 
     return(
         <OrderContext.Provider 

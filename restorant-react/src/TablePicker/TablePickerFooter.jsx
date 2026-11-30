@@ -39,7 +39,7 @@ function TablePickerFooter({ mejaTerpilih, setErrorTidakPilih }) {
     }
 
     function payment() {
-        navigate("/Payment");
+        navigate(`/Payment/DineIn/${mejaTerpilih}`);
     }
 
     function teks() {

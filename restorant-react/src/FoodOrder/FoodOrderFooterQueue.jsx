@@ -43,7 +43,7 @@ function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
             }
         }
         else{
-            navigate('/Payment');
+            navigate('/Payment/TakeAway');
         }
     }
 

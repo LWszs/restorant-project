@@ -110,23 +110,11 @@ orders.post( '/api/order/orderAdd' , isAuthenticated , async(request , respond)=
 orders.get('/api/order/getOrder' , isAuthenticated , async(request , respond) =>{
 
     try{
-        const { type , mejaId , custname} = request.query;
-        if (type === "Dine In"){
-            const querySelectMeja = `
-                SELECT * FROM orderView
-                WHERE orders_mejaId = ?
-            `;
-            const [row] = await pool.query(querySelectMeja , [mejaId]);
-            respond.send(row).status(200);
-        }
-        else if (type === "Take Away"){
-            const querySelectCust = `
-                SELECT * FROM orderView
-                WHERE orders_customerName = ?
-            `;
-            const [row] = await pool.query(querySelectCust, [custname]);
-            respond.send(row).status(200);
-        }
+        const querySelectMeja = `
+            SELECT * FROM orderView
+        `;
+        const [row] = await pool.query(querySelectMeja);
+        respond.send(row).status(200);
     }
     catch(error){
         respond.sendStatus(400);
