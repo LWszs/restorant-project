@@ -13,6 +13,7 @@ export function MejaProvider({children}) {
     const [dataMeja,setDataMeja] = useState([]);
     const [tampilMeja, setTampilMeja] = useState([]);
     const [refreshMeja , setRefreshMeja] = useState(false);
+    const [loadingMeja , setLoadingMeja] = useState(false);
 
     function mencari1DataMeja(meja_id){
         const data1Meja = dataMeja.find((meja) =>{
@@ -35,6 +36,9 @@ export function MejaProvider({children}) {
             catch(error){
                 console.log(error);
             }
+            finally{
+                setLoadingMeja(true);
+            }
         }
         dataMeja();
     },[refreshMeja]);
@@ -49,7 +53,8 @@ export function MejaProvider({children}) {
                 dataMeja , setDataMeja,
                 tampilMeja , setTampilMeja,
                 refreshMeja , setRefreshMeja,
-                mencari1DataMeja
+                mencari1DataMeja,
+                loadingMeja , setLoadingMeja
         }}>
             {children}
         </MejaContext.Provider>

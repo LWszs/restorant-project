@@ -1,9 +1,10 @@
 import { QrCode, CreditCard, Banknote } from 'lucide-react';
 import { useOrder } from "../DataContext/OrderContext";
 import PaymentQueue from "./PaymentQueue.jsx"
-import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useMeja } from '../DataContext/MejaContext.jsx';
+import { toast } from 'sonner';
 
 function Payment(){
 
@@ -12,6 +13,9 @@ function Payment(){
 
     /* TYPE */
     const { orderType , mejaId } = useParams();
+
+    /* NAVIGATE */
+    const navigate = useNavigate();
 
     /* LIST OBJECT UNTUK DI RENDER */
     const listButtonPembayaran = [
@@ -22,9 +26,7 @@ function Payment(){
 
     /* DATA ORDER */
     const {mencari1OrderMeja , orderData} = useOrder();
-    
-    /* DATA MEJA */
-    const {setMejaTerpilih} = useMeja();
+    const {mencari1DataMeja , loadingMeja} = useMeja();
 
     /* STATE PEMBAYARAN */
     const [pembayaran ,setPembayaran] = useState("Qris");
@@ -68,11 +70,34 @@ function Payment(){
                 </li>
             ));
         }
-
-        return null
-
     }
 
+    useEffect(() =>{
+
+        if (!loadingMeja) {
+            return
+        }
+
+        const dataMeja = mencari1DataMeja(Number(mejaId));
+        const orderMeja = mencari1OrderMeja(Number(mejaId));
+        if (orderType !== "DineIn" && orderType !== "TakeAway"){
+            navigate("/NotFound");
+        }
+        else if(orderType === "DineIn" && !mejaId){
+            navigate("/");
+            toast.warning("Order dengan Type Dine In harus ada Meja Id");
+        }
+        else if (orderType === "DineIn" && dataMeja.meja_status !== "Terisi"){
+            navigate("/");
+            toast.warning(`Meja dengan meja id ${mejaId} masih belum terisi`);
+        }
+        else if (orderMeja.length <= 0){
+            navigate("/");
+            toast.warning(`Order dengan meja id ${mejaId} masih belum melakukan order`)
+        }
+        
+
+    },[loadingMeja]);
 
     return(
         <main className="p-2 flex flex-col gap-2 font-bold">

@@ -17,7 +17,7 @@ function NotFound(){
         >
 
             <main className="
-                w-[30%]
+                w-[30%] min-w-75 min-h-100
                 bg-support rounded-md p-2 
                 flex flex-col gap-5
                 justify-center items-center
@@ -38,7 +38,7 @@ function NotFound(){
                 
                 <hr />
 
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQErdMeBevKRfZRo3d_pw-ztea_ja9OZFWQyxKuQCTcj88erndnRHnJ6U0&s=10" alt="cat_Photo" className="w-[20dvw] h-[20dvw] bg-center bg-cover"/>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQErdMeBevKRfZRo3d_pw-ztea_ja9OZFWQyxKuQCTcj88erndnRHnJ6U0&s=10" alt="cat_Photo" className="w-[20dvw] h-[20dvw] min-w-50 min-h-50 bg-center bg-cover rounded-sm"/>
 
             </main>
 

@@ -7,27 +7,32 @@ import Profile from './Profile.jsx';
 import {Routes,Route} from 'react-router-dom'
 import FoodOrder from './FoodOrder/FoodOrder.jsx';
 import NotFound from './NotFound.jsx';
+import { Toaster } from "sonner";
 
 function App(){
 
 
   return(
 
-    <Routes>
-      <Route path='/Login' element={<Login/>}/>
+    <>
+      <Toaster position='top-center' richColors/>
+      <Routes>
+        <Route path='/Login' element={<Login/>}/>
 
-      <Route element={<EmployeeLayout/>}>
-        <Route index element={<TablePicker/>}/>
-        <Route path='/FoodOrder' element={<FoodOrder/>}/>
-        <Route path='/Payment/:orderType/:mejaId?' element={<Payment/>}/>
-      </Route>
-      
-      <Route element={<InsideLayout/>}>
-        <Route path='/Profile' element={<Profile/>}/>
-      </Route>
+        <Route element={<EmployeeLayout/>}>
+          <Route index element={<TablePicker/>}/>
+          <Route path='/FoodOrder' element={<FoodOrder/>}/>
+          <Route path='/Payment/:orderType/:mejaId?' element={<Payment/>}/>
+        </Route>
+        
+        <Route element={<InsideLayout/>}>
+          <Route path='/Profile' element={<Profile/>}/>
+        </Route>
 
-      <Route path='*' element={<NotFound/>}/>
-    </Routes>
+        <Route path='/NotFound' element={<NotFound/>}/>
+        <Route path='*' element={<NotFound/>}/>
+      </Routes>
+    </>
 
   );
 
