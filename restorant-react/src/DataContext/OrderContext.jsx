@@ -13,7 +13,6 @@ export function OrderProvider({children}) {
     const [totalPrice , setTotalPrice] = useState(0);
     const [infoFoodOrder , setInfoFoodOrder] = useState(false);
     const [orderMeja , setOrderMeja] = useState([]);
-    const [loadingMeja , setLoadingMeja] = useState(false);
 
     function mencari1OrderMeja(meja_id){
         const dataOrderMeja = orderMeja.filter((order) =>{
@@ -50,9 +49,6 @@ export function OrderProvider({children}) {
             catch(error){
                 console.log(error)
             }
-            finally{
-                setLoadingMeja(true);
-            }
         }
         orderFetch();
     },[])
@@ -67,7 +63,6 @@ export function OrderProvider({children}) {
                 infoFoodOrder , setInfoFoodOrder,
                 orderMeja , setOrderMeja,
                 mencari1OrderMeja,
-                loadingMeja , setLoadingMeja
         }}>
             {children}
         </OrderContext.Provider>
