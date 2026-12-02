@@ -18,6 +18,7 @@ function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
     const {mejaTerpilih , setMejaTerpilih} = useMeja();
     const {infoFoodOrder,setInfoFoodOrder} = useOrder();
     const {refresh,setRefresh} = useOrder();
+    const {refreshOrder , setRefreshOrder} = useOrder(); 
     
     /* TOMBOL ORDER KERJA */
     const [submit , setSubmit] = useState(false);
@@ -33,7 +34,8 @@ function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
                     meja_id : mejaTerpilih
                 });
                 setInfoFoodOrder("Tampilkan True");
-                setRefresh(!refresh);          
+                setRefresh(!refresh);
+                setRefreshOrder(!refreshOrder);          
             }
             catch(error){
                 console.log(error)

@@ -13,6 +13,7 @@ export function OrderProvider({children}) {
     const [totalPrice , setTotalPrice] = useState(0);
     const [infoFoodOrder , setInfoFoodOrder] = useState(false);
     const [orderMeja , setOrderMeja] = useState([]);
+    const [refreshOrder , setRefreshOrder] = useState(false);
 
     function mencari1OrderMeja(meja_id){
         const dataOrderMeja = orderMeja.filter((order) =>{
@@ -51,7 +52,7 @@ export function OrderProvider({children}) {
             }
         }
         orderFetch();
-    },[])
+    },[refreshOrder])
 
     return(
         <OrderContext.Provider 
@@ -63,6 +64,7 @@ export function OrderProvider({children}) {
                 infoFoodOrder , setInfoFoodOrder,
                 orderMeja , setOrderMeja,
                 mencari1OrderMeja,
+                refreshOrder , setRefreshOrder
         }}>
             {children}
         </OrderContext.Provider>
