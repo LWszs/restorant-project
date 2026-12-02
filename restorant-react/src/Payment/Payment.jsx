@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useMeja } from '../DataContext/MejaContext.jsx';
 import { toast } from 'sonner';
+import {QRCodeSVG} from "qrcode.react";
 
 function Payment(){
 
@@ -16,6 +17,9 @@ function Payment(){
 
     /* NAVIGATE */
     const navigate = useNavigate();
+
+    /* QRVALUE */
+    const qrValue = ""
 
     /* LIST OBJECT UNTUK DI RENDER */
     const listButtonPembayaran = [
