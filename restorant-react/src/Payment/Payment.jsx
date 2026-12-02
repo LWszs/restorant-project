@@ -6,6 +6,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useMeja } from '../DataContext/MejaContext.jsx';
 import { toast } from 'sonner';
 import {QRCodeSVG} from "qrcode.react";
+import FormatLengkap from '../reusable/RupiahFormat.jsx';
 
 function Payment(){
 
@@ -14,12 +15,14 @@ function Payment(){
 
     /* TYPE */
     const { orderType , mejaId } = useParams();
+    const [totalPrice , setTotalPrice] = useState(0);
+    const [orderMeja1 , setOrderMeja1] = useState([]);
 
     /* NAVIGATE */
     const navigate = useNavigate();
 
     /* QRVALUE */
-    const qrValue = ""
+    const qrValue = `https://f2311hb0-5173.asse.devtunnels.ms/QrPayment/${mejaId}`;
 
     /* LIST OBJECT UNTUK DI RENDER */
     const listButtonPembayaran = [
@@ -59,8 +62,7 @@ function Payment(){
 
     function render(){
         if (orderType === "DineIn"){
-            const orderMeja = mencari1OrderMeja(Number(mejaId));
-            return orderMeja.map((order) => (
+            return orderMeja1.map((order) => (
                 <li key={order.orderItems_id}>
                     <PaymentQueue {...order}/>
                 </li>
@@ -84,6 +86,8 @@ function Payment(){
 
         const dataMeja = mencari1DataMeja(Number(mejaId));
         const orderMeja = mencari1OrderMeja(Number(mejaId));
+        setOrderMeja1(orderMeja);
+        setTotalPrice(orderMeja[0].orders_totalPrice);
         if (orderType !== "DineIn" && orderType !== "TakeAway"){
             navigate("/NotFound");
         }
@@ -124,15 +128,35 @@ function Payment(){
                     {renderButtonPembayaran}
                 </ul>
                 {pembayaran === "Qris" &&
-                    <section>
-
+                    <section className='flex items-center justify-center m-2'>
+                        <QRCodeSVG
+                            value={qrValue}
+                            size={220}
+                            level='H'
+                            marginSize={4}
+                            className='rounded-2xl'
+                        />
                     </section>
                 }
-
             </section>
             
-            <section>
+            <section className={`${styleContainer} bg-support`}>
+                <h2>Ringkasan Biaya</h2>
 
+                <hr />
+
+                <div className='flex gap-10'>
+                    <div>
+                        <p>Total Price : </p>
+                        <p>Tax 11% : </p>
+                        <p>Service Charge :</p>
+                    </div>
+                    <div>
+                        <p>{FormatLengkap(totalPrice)}</p>
+                        <p>{FormatLengkap((11 / 100) * totalPrice)}</p>
+                        <p>{FormatLengkap((5/100)*totalPrice)}</p>
+                    </div>
+                </div>
             </section>
 
         </main>

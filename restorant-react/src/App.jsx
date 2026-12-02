@@ -7,6 +7,7 @@ import Profile from './Profile.jsx';
 import {Routes,Route} from 'react-router-dom'
 import FoodOrder from './FoodOrder/FoodOrder.jsx';
 import NotFound from './NotFound.jsx';
+import QrPay from './QrPay.jsx';
 import { Toaster } from "sonner";
 
 function App(){
@@ -31,6 +32,7 @@ function App(){
 
         <Route path='/NotFound' element={<NotFound/>}/>
         <Route path='*' element={<NotFound/>}/>
+        <Route path='/QrPayment/:orderId' element={<QrPay/>}/>
       </Routes>
     </>
 
