@@ -69,7 +69,12 @@ function Payment(){
         if (orderType === "DineIn"){
             return orderMeja1.map((order) => (
                 <li key={order.orderItems_id} className='border-b border-gray-400 p-1'>
-                    <PaymentQueue {...order}/>
+                    <PaymentQueue 
+                        quantity={order.orderItems_quantity} 
+                        product_name={order.product_name}
+                        product_img={order.product_img}
+                        price={order.orderItems_price}
+                    />
                 </li>
             ));
         }
@@ -77,7 +82,12 @@ function Payment(){
 
             return orderData.map((order) => (
                 <li key={order.orderCart_id} className='border-b border-gray-400 p-1'>
-                    <PaymentQueue {...order}/>
+                    <PaymentQueue
+                        quantity={order.orderCart_quantity}
+                        product_name={order.product_name}
+                        product_img={order.product_img}
+                        price={order.product_price}
+                    />
                 </li>
             ));
         }
@@ -104,7 +114,7 @@ function Payment(){
             navigate("/");
             toast.warning(`Meja dengan meja id ${mejaId} masih belum terisi`);
         }
-        else if (orderMeja.length <= 0){
+        else if (orderType === "DineIn" && orderMeja.length <= 0){
             navigate("/");
             toast.warning(`Order dengan meja id ${mejaId} masih belum melakukan order`)
         }
