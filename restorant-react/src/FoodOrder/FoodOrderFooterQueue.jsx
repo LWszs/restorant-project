@@ -6,6 +6,7 @@ import axios from "axios";
 import { useState } from "react";
 import { useEffect } from "react";
 import { useMeja } from "../DataContext/MejaContext";
+import { toast } from "sonner";
 
 
 function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
@@ -15,8 +16,7 @@ function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
 
     /* USE ORDER */
     const {dineIn} = useMeja();
-    const {mejaTerpilih , setMejaTerpilih} = useMeja();
-    const {infoFoodOrder,setInfoFoodOrder} = useOrder();
+    const {mejaTerpilih} = useMeja();
     const {refresh,setRefresh} = useOrder();
     const {refreshOrder , setRefreshOrder} = useOrder(); 
     
@@ -33,13 +33,14 @@ function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
                 const orderAdd = await axios.post("/api/order/orderAdd", {
                     meja_id : mejaTerpilih
                 });
-                setInfoFoodOrder("Tampilkan True");
                 setRefresh(!refresh);
-                setRefreshOrder(!refreshOrder);          
+                setRefreshOrder(!refreshOrder);   
+                navigate("/");
+                toast.success(`Berhasil melakukan order pada meja id ${mejaTerpilih}`);       
             }
             catch(error){
                 console.log(error)
-                setInfoFoodOrder('Tampilkan False');
+                toast.warning("Gagal melakukan order");
                 setBufferingSubmit(false);
                 setSubmit(false);
             }
@@ -48,24 +49,6 @@ function FoodOrderFooterQueue({bufferingTotal,totalPrice}){
             navigate('/Payment/TakeAway');
         }
     }
-
-    useEffect(() =>{
-
-        if (infoFoodOrder !== "Tampilkan True") return;
-
-        const timer = setTimeout(() =>{
-            setInfoFoodOrder(false);
-            setMejaTerpilih(0);
-            navigate("/");
-        },2000)
-
-        return(() =>{
-            clearTimeout(timer);
-            setInfoFoodOrder(false);
-            setMejaTerpilih(0);
-        })
-
-    },[infoFoodOrder]);
 
     return(
         <footer className="bg-green-800 text-white flex justify-between items-center p-2">

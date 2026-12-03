@@ -11,7 +11,6 @@ export function OrderProvider({children}) {
     const [bufferingTotal , setBufferingTotal] = useState(false);
     const [refresh , setRefresh] = useState(false);
     const [totalPrice , setTotalPrice] = useState(0);
-    const [infoFoodOrder , setInfoFoodOrder] = useState(false);
     const [orderMeja , setOrderMeja] = useState([]);
     const [refreshOrder , setRefreshOrder] = useState(false);
 
@@ -61,7 +60,6 @@ export function OrderProvider({children}) {
                 bufferingTotal , setBufferingTotal ,
                 refresh , setRefresh , 
                 totalPrice , setTotalPrice,
-                infoFoodOrder , setInfoFoodOrder,
                 orderMeja , setOrderMeja,
                 mencari1OrderMeja,
                 refreshOrder , setRefreshOrder
