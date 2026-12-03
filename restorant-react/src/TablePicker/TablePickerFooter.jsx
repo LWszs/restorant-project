@@ -106,7 +106,7 @@ function TablePickerFooter({ mejaTerpilih, setErrorTidakPilih }) {
                 <div
                     className="
                         bg-black-green text-support p-3 w-[25%]
-                        rounded-2xl
+                        rounded-2xl min-w-80
                     "
                 >
                     <h3 className="text-2xl font-bold">Konfirmasi Pembatalan ?</h3>
