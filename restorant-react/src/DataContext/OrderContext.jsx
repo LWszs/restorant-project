@@ -13,6 +13,7 @@ export function OrderProvider({children}) {
     const [totalPrice , setTotalPrice] = useState(0);
     const [orderMeja , setOrderMeja] = useState([]);
     const [refreshOrder , setRefreshOrder] = useState(false);
+    const [loadingOrderCart , setLoadingOrderCart] = useState(false);
 
     function mencari1OrderMeja(meja_id){
         const dataOrderMeja = orderMeja.filter((order) =>{
@@ -30,6 +31,7 @@ export function OrderProvider({children}) {
                 setOrderData(responseOrder.data)
                 setTotalPrice(responseTotal.data[0].totalPriceOrder);
                 setBufferingTotal(false)
+                setLoadingOrderCart(true);
             }
             catch(error){
                 console.log(error);
@@ -62,7 +64,8 @@ export function OrderProvider({children}) {
                 totalPrice , setTotalPrice,
                 orderMeja , setOrderMeja,
                 mencari1OrderMeja,
-                refreshOrder , setRefreshOrder
+                refreshOrder , setRefreshOrder,
+                loadingOrderCart , setLoadingOrderCart
         }}>
             {children}
         </OrderContext.Provider>

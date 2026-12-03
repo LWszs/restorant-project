@@ -37,7 +37,7 @@ function Payment(){
     ];
 
     /* DATA ORDER */
-    const {mencari1OrderMeja , orderData, setRefreshOrder} = useOrder();
+    const {mencari1OrderMeja , orderData, setRefreshOrder , loadingOrderCart} = useOrder();
     const {mencari1DataMeja , loadingMeja , setRefreshMeja} = useMeja();
 
     /* STATE PEMBAYARAN */
@@ -79,7 +79,6 @@ function Payment(){
             ));
         }
         else if (orderType === "TakeAway"){
-
             return orderData.map((order) => (
                 <li key={order.orderCart_id} className='border-b border-gray-400 p-1'>
                     <PaymentQueue
@@ -95,14 +94,21 @@ function Payment(){
 
     useEffect(() =>{
 
-        if (!loadingMeja) {
+        if (!loadingMeja && !loadingOrderCart) {
             return
         }
 
         const dataMeja = mencari1DataMeja(Number(mejaId));
         const orderMeja = mencari1OrderMeja(Number(mejaId));
         setOrderMeja1(orderMeja);
-        setTotalPrice(orderMeja[0]?.orders_totalPrice);
+
+        if (orderType === "DineIn"){
+            setTotalPrice(orderMeja[0].orders_totalPrice);
+        }
+        else{
+            setTotalPrice(orderData[0]?.total_price);
+        }
+
         if (orderType !== "DineIn" && orderType !== "TakeAway"){
             navigate("/NotFound");
         }
@@ -120,7 +126,7 @@ function Payment(){
         }
         
 
-    },[loadingMeja]);
+    },[loadingMeja,loadingOrderCart]);
 
     async function membayar(){
         try{
