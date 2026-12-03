@@ -51,9 +51,8 @@ orders.post( '/api/order/orderAdd' , isAuthenticated , async(request , respond)=
                 orders_customerName,
                 orders_employeeId,
                 orders_totalPrice,
-                orders_paymentMethod,
                 orders_status
-            ) VALUES (?,?,?,?,?,?,?)`;
+            ) VALUES (?,?,?,?,?,?)`;
 
         const [result] = await connection.query(queryInsertOrder,[
             typeMeja,
@@ -61,7 +60,6 @@ orders.post( '/api/order/orderAdd' , isAuthenticated , async(request , respond)=
             custName ?? null,
             employee_id,
             totalPrice,
-            "Pending",
             "Pending"
         ]);
 
@@ -97,6 +95,7 @@ orders.post( '/api/order/orderAdd' , isAuthenticated , async(request , respond)=
 
     }
     catch(error){
+        console.log(error);
         await connection.rollback();
         respond.sendStatus(500);
     }
@@ -134,15 +133,14 @@ orders.post('/api/order/payment' , async(request,respond) => {
 
         const querySelect = `
             SELECT * FROM orderview
-            WHERE orders_mejaId = ?
+            WHERE orders_mejaId = ? AND orders_status = ?
         `;
-        const [orderData] = await connection.query(querySelect, [mejaId]);
+        const [orderData] = await connection.query(querySelect, [mejaId , "Pending"]);
 
         /* MENGECEK DATA */
 
         if (orderData.length <= 0) return respond.sendStatus(404);
 
-        if (orderData[0].orders_status !== 'Pending') return respond.sendStatus(400);
 
         /* DATA BARU FETCH*/
         const ordersId = orderData[0].orders_id;
