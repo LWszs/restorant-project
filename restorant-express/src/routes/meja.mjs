@@ -37,9 +37,9 @@ meja.patch("/api/meja/deleteOrder" , isAuthenticated , async (request,respond) =
         const {meja_id} = request.body;
         const queryCek = `
             SELECT * FROM orderView
-            WHERE orders_mejaId = ?
+            WHERE orders_mejaId = ? AND orders_status = ?
         `
-        const [row] = await pool.query(queryCek , [meja_id]);
+        const [row] = await pool.query(queryCek , [meja_id , "Pending"]);
 
         if (row.length > 0 ){
             return respond.sendStatus(404);

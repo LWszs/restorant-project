@@ -1,4 +1,4 @@
-import {Router} from 'express';
+import {response, Router} from 'express';
 import isAuthenticated from '../utils/middleware.mjs';
 import pool from '../db.mjs';
 
@@ -108,18 +108,90 @@ orders.post( '/api/order/orderAdd' , isAuthenticated , async(request , respond)=
 });
 
 orders.get('/api/order/getOrder' , isAuthenticated , async(request , respond) =>{
-
     try{
         const querySelectMeja = `
             SELECT * FROM orderView
+            WHERE orders_status = ?
         `;
-        const [row] = await pool.query(querySelectMeja);
+        const [row] = await pool.query(querySelectMeja,["Pending"]);
         respond.send(row).status(200);
     }
     catch(error){
         respond.sendStatus(400);
     }
 
-})
+});
+
+orders.post('/api/order/payment' , async(request,respond) => {
+    const connection = await pool.getConnection();
+    const {mejaId , paymentMethod} = request.body;
+    const employee_id = request.user.employee_id;
+    try{
+        connection.beginTransaction();
+
+        /* MENGAMBIL DATA ORDER */
+        await connection.query("SELECT * FROM orders WHERE orders_mejaId = ? FOR UPDATE", [mejaId]);
+
+        const querySelect = `
+            SELECT * FROM orderview
+            WHERE orders_mejaId = ?
+        `;
+        const [orderData] = await connection.query(querySelect, [mejaId]);
+
+        /* MENGECEK DATA */
+
+        if (orderData.length <= 0) return respond.sendStatus(404);
+
+        if (orderData[0].orders_status !== 'Pending') return respond.sendStatus(400);
+
+        /* DATA BARU FETCH*/
+        const ordersId = orderData[0].orders_id;
+        const subtotal = orderData[0].orders_totalPrice;
+        const tax = (11 / 100) * subtotal;
+        const service = (5 / 100) * subtotal;
+
+        /* MENGUPDTE STATUS */
+
+        const queryUpdate = `
+            UPDATE orders
+            SET orders_status = ?
+            WHERE orders_id = ?
+        `;
+        await connection.query(queryUpdate,["Paid",ordersId]);
+
+        /* INSERT KE HISTORY */
+        const queryInsert = `
+            INSERT INTO orderHistory (
+                orderHistory_ordersId,
+                orderHistory_paymentMethod,
+                orderHistory_subTotal,
+                orderHistory_tax,
+                orderHistory_service,
+                orderHistory_confirmById
+            )
+            VALUES (?,?,?,?,?,?)
+        `;
+        await connection.query(queryInsert,[ordersId , paymentMethod, subtotal , tax , service , employee_id]);
+
+        /* STATUS MEJA MENJADI KOSONG */
+        const queryUpdateMeja = `
+            UPDATE meja
+            SET meja_status = ?
+            WHERE meja_id = ?
+        `;
+        await connection.query(queryUpdateMeja , ["Tersedia",mejaId]);
+
+        await connection.commit();
+        return respond.sendStatus(200);
+    } 
+    catch(error){
+        console.log(error);
+        await connection.rollback();
+        respond.sendStatus(400);
+    }
+    finally{
+        connection.release();
+    }
+});
 
 export default orders;

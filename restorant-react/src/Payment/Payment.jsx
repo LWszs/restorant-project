@@ -1,4 +1,4 @@
-import { QrCode, CreditCard, Banknote } from 'lucide-react';
+import { QrCode, CreditCard, Banknote , Loader2} from 'lucide-react';
 import { useOrder } from "../DataContext/OrderContext";
 import PaymentQueue from "./PaymentQueue.jsx"
 import { useEffect, useState } from 'react';
@@ -7,11 +7,16 @@ import { useMeja } from '../DataContext/MejaContext.jsx';
 import { toast } from 'sonner';
 import {QRCodeSVG} from "qrcode.react";
 import FormatLengkap from '../reusable/RupiahFormat.jsx';
+import axios from 'axios';
 
 function Payment(){
 
     /* STYLE */
     const styleContainer = "bg-gray-200 rounded-lg p-3 text-black-green flex flex-col gap-2";
+
+    /* STATE */
+    const [paymentBuffering , setPaymentBuffering] = useState(false);
+    const [buttonPrevent , setButtonPrevent] = useState(false);
 
     /* TYPE */
     const { orderType , mejaId } = useParams();
@@ -27,13 +32,13 @@ function Payment(){
     /* LIST OBJECT UNTUK DI RENDER */
     const listButtonPembayaran = [
         {label:"Qris" , icon:QrCode},
-        {label:"Kartu" , icon:CreditCard},
+        {label:"Card" , icon:CreditCard},
         {label:"Cash" , icon:Banknote}
     ];
 
     /* DATA ORDER */
-    const {mencari1OrderMeja , orderData} = useOrder();
-    const {mencari1DataMeja , loadingMeja} = useMeja();
+    const {mencari1OrderMeja , orderData, setRefreshOrder} = useOrder();
+    const {mencari1DataMeja , loadingMeja , setRefreshMeja} = useMeja();
 
     /* STATE PEMBAYARAN */
     const [pembayaran ,setPembayaran] = useState("Qris");
@@ -46,9 +51,9 @@ function Payment(){
                     className={`
                         flex flex-col items-center 
                         bg-black-green text-white 
-                        p-1 px-3 rounded-2xl
+                        p-1 px-3 m-2 rounded-2xl
                         hover:scale-105 active:scale-110
-                        ${pembayaran === button.label ? "scale-110" : ""}
+                        ${pembayaran === button.label ? "scale-110 outline-3 outline-offset-2 outline-green-700" : ""}
                     `}
                     onClick={() =>{
                         setPembayaran(button.label);
@@ -87,7 +92,7 @@ function Payment(){
         const dataMeja = mencari1DataMeja(Number(mejaId));
         const orderMeja = mencari1OrderMeja(Number(mejaId));
         setOrderMeja1(orderMeja);
-        setTotalPrice(orderMeja[0].orders_totalPrice);
+        setTotalPrice(orderMeja[0]?.orders_totalPrice);
         if (orderType !== "DineIn" && orderType !== "TakeAway"){
             navigate("/NotFound");
         }
@@ -106,6 +111,26 @@ function Payment(){
         
 
     },[loadingMeja]);
+
+    async function membayar(){
+        try{
+            setPaymentBuffering(true);
+            setButtonPrevent(true);
+            const bayarOrder = await axios.post("/api/order/payment",{
+                mejaId : mejaId,
+                paymentMethod : pembayaran
+            });
+            setPaymentBuffering(false);
+            setRefreshMeja(prev => !prev);
+            setRefreshOrder(prev => !prev);
+            navigate("/");
+            toast.success(`Meja dengan id ${mejaId} Berhasil membayar`);
+        }
+        catch(error){
+            console.log(error);
+            setPaymentBuffering(false);
+        }
+    }
 
     return(
         <main className="p-2 flex flex-col gap-2 font-bold">
@@ -145,9 +170,9 @@ function Payment(){
 
                 <hr />
 
-                <div className='flex gap-10'>
+                <div className='flex justify-between'>
                     <div>
-                        <p>Total Price : </p>
+                        <p>Total Price Item: </p>
                         <p>Tax 11% : </p>
                         <p>Service Charge :</p>
                     </div>
@@ -157,8 +182,30 @@ function Payment(){
                         <p>{FormatLengkap((5/100)*totalPrice)}</p>
                     </div>
                 </div>
+                <hr className='text-gray-300'/>
+                <div className='flex justify-between'>
+                    <p>Total Price </p>
+                    <p>{FormatLengkap(totalPrice + ((11 / 100) * totalPrice) + ((5/100)*totalPrice))}</p>
+                </div>
+                {pembayaran !== "Qris" && 
+                    <button 
+                        className='
+                            bg-black-green text-white rounded-2xl p-3 mt-5
+                            hover:scale-105 active:scale-107 flex justify-center items-center
+                            disabled:cursor-not-allowed disabled:scale-100
+                        '
+                        onClick={membayar}
+                        disabled={buttonPrevent}
+                    >
+                        {paymentBuffering ? 
+                            <Loader2 className='animate-spin'/>
+                            : 
+                            "Konfirmasi Pembayaran"
+                        }
+                    </button>
+                }
             </section>
-
+            
         </main>
     );
 }
