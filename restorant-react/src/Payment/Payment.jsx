@@ -68,7 +68,7 @@ function Payment(){
     function render(){
         if (orderType === "DineIn"){
             return orderMeja1.map((order) => (
-                <li key={order.orderItems_id}>
+                <li key={order.orderItems_id} className='border-b border-gray-400 p-1'>
                     <PaymentQueue {...order}/>
                 </li>
             ));
@@ -76,7 +76,7 @@ function Payment(){
         else if (orderType === "TakeAway"){
 
             return orderData.map((order) => (
-                <li key={order.orderCart_id}>
+                <li key={order.orderCart_id} className='border-b border-gray-400 p-1'>
                     <PaymentQueue {...order}/>
                 </li>
             ));
