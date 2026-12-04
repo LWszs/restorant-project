@@ -172,110 +172,126 @@ function Payment(){
     }
 
     return(
-        <main className="p-2 flex flex-col gap-2 font-bold">
-
-            <section className='flex justify-between items-center text-sm'>
-                <button 
-                    className='
-                        bg-black-green text-support 
-                        p-1 rounded-2xl px-2 flex items-center gap-2
-                    '
-                    onClick={() => navigate(-1)}
-                >
-                    <ArrowLeft className='w-4'/>
-                    Kembali
-                </button>
-                <p className='bg-gray-200 rounded-2xl p-1 px-2 flex items-center gap-2'>
-                    <span className='w-2 h-2 bg-green-400 block rounded-full'></span>
-                    {orderType}
-                </p>
-            </section>
-
-            {orderType === "TakeAway" && 
-                <section className={`${styleContainer}`}>
-                    <h2>Informasi Costumer</h2>
-                    <hr />
-                    <label htmlFor="namaCust" className='text-xs'>Nama Customer</label>
-                    <input 
-                        type="text" 
-                        id='namaCust'
-                        className='bg-white border border-gray-300 rounded-sm p-1 text-md'
-                        placeholder='Input nama customer ...' value={customerName}
-                        onChange={(e) => setCustomerName(e.target.value)}
-                    />
-                </section>
-            }
-
-            <section className={`${styleContainer} h-[40vh] min-h-0`}>
-                <h2>Rincian Pesanan</h2>
-                <hr />
-                <ul className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col gap-2">
-                    {render()}
-                </ul>
-            </section>
-                
-            <section className={`${styleContainer}`}>
-
-                <h2>Metode Pembayaran</h2>
-                
-                <hr />
-
-                <ul className="flex justify-around">
-                    {renderButtonPembayaran}
-                </ul>
-                {pembayaran === "Qris" &&
-                    <section className='flex items-center justify-center m-2'>
-                        <QRCodeSVG
-                            value={qrValue}
-                            size={220}
-                            level='H'
-                            marginSize={4}
-                            className='rounded-2xl'
-                        />
+        <main 
+            className="
+                flex flex-col
+                items-center justify-center gap-2
+                min-h-[calc(100dvh-84px)]
+            "
+        >
+            <div className='
+                flex flex-col sm:flex-row
+                items-center justify-center gap-2
+                mt-2
+            '>
+                <div className="flex flex-col justify-center gap-2 w-full sm:max-w-none lg:w-110 sm:h-full">
+                    <section className='flex justify-between items-center text-sm'>
+                        <button 
+                            className='
+                                bg-black-green text-support 
+                                p-1 rounded-2xl px-2 flex items-center gap-2
+                            '
+                            onClick={() => navigate(-1)}
+                        >
+                            <ArrowLeft className='w-4'/>
+                            Kembali
+                        </button>
+                        <p className='bg-gray-200 rounded-2xl p-1 px-2 flex items-center gap-2'>
+                            <span className='w-2 h-2 bg-green-400 block rounded-full'></span>
+                            {orderType}
+                        </p>
                     </section>
-                }
-            </section>
-            
-            <section className={`${styleContainer} bg-support`}>
-                <h2>Ringkasan Biaya</h2>
 
-                <hr />
+                    {orderType === "TakeAway" && 
+                        <section className={`${styleContainer}`}>
+                            <h2>Informasi Costumer</h2>
+                            <hr />
+                            <label htmlFor="namaCust" className='text-xs'>Nama Customer</label>
+                            <input 
+                                type="text" 
+                                id='namaCust'
+                                className='bg-white border border-gray-300 rounded-sm p-1 text-md'
+                                placeholder='Input nama customer ...' value={customerName}
+                                onChange={(e) => setCustomerName(e.target.value)}
+                            />
+                        </section>
+                    }
 
-                <div className='flex justify-between'>
-                    <div>
-                        <p>Total Price Item: </p>
-                        <p>Tax 11% : </p>
-                        <p>Service Charge :</p>
-                    </div>
-                    <div>
-                        <p>{FormatLengkap(totalPrice)}</p>
-                        <p>{FormatLengkap((11 / 100) * totalPrice)}</p>
-                        <p>{FormatLengkap((5/100)*totalPrice)}</p>
-                    </div>
+                    <section className={`${styleContainer} h-[40vh] min-h-0`}>
+                        <h2>Rincian Pesanan</h2>
+                        <hr />
+                        <ul className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col gap-2">
+                            {render()}
+                        </ul>
+                    </section>
                 </div>
-                <hr className='text-gray-300'/>
-                <div className='flex justify-between'>
-                    <p>Total Price </p>
-                    <p>{FormatLengkap(totalPrice + ((11 / 100) * totalPrice) + ((5/100)*totalPrice))}</p>
-                </div>
-                {pembayaran !== "Qris" && 
-                    <button 
-                        className='
-                            bg-black-green text-white rounded-2xl p-3 mt-5
-                            hover:scale-105 active:scale-107 flex justify-center items-center
-                            disabled:cursor-not-allowed disabled:scale-100
-                        '
-                        onClick={membayar}
-                        disabled={buttonPrevent}
-                    >
-                        {paymentBuffering ? 
-                            <Loader2 className='animate-spin'/>
-                            : 
-                            "Konfirmasi Pembayaran"
+                
+                <div className='flex flex-col gap-2 w-full sm:max-w-none lg:w-100'>
+                    <section className={`${styleContainer}`}>
+
+                        <h2>Metode Pembayaran</h2>
+                        
+                        <hr />
+
+                        <ul className="flex justify-around">
+                            {renderButtonPembayaran}
+                        </ul>
+                        {pembayaran === "Qris" &&
+                            <section className='flex items-center justify-center m-2'>
+                                <QRCodeSVG
+                                    value={qrValue}
+                                    size={220}
+                                    level='H'
+                                    marginSize={4}
+                                    className='rounded-2xl'
+                                />
+                            </section>
                         }
-                    </button>
-                }
-            </section>
+                    </section>
+                    
+                    <section className={`${styleContainer} bg-support`}>
+                        <h2>Ringkasan Biaya</h2>
+
+                        <hr />
+
+                        <div className='flex justify-between'>
+                            <div>
+                                <p>Total Price Item: </p>
+                                <p>Tax 11% : </p>
+                                <p>Service Charge :</p>
+                            </div>
+                            <div>
+                                <p>{FormatLengkap(totalPrice)}</p>
+                                <p>{FormatLengkap((11 / 100) * totalPrice)}</p>
+                                <p>{FormatLengkap((5/100)*totalPrice)}</p>
+                            </div>
+                        </div>
+                        <hr className='text-gray-300'/>
+                        <div className='flex justify-between'>
+                            <p>Total Price </p>
+                            <p>{FormatLengkap(totalPrice + ((11 / 100) * totalPrice) + ((5/100)*totalPrice))}</p>
+                        </div>
+                        {pembayaran !== "Qris" && 
+                            <button 
+                                className='
+                                    bg-black-green text-white rounded-2xl p-3 mt-5
+                                    hover:scale-105 active:scale-107 flex justify-center items-center
+                                    disabled:cursor-not-allowed disabled:scale-100
+                                '
+                                onClick={membayar}
+                                disabled={buttonPrevent}
+                            >
+                                {paymentBuffering ? 
+                                    <Loader2 className='animate-spin'/>
+                                    : 
+                                    "Konfirmasi Pembayaran"
+                                }
+                            </button>
+                        }
+                    </section>
+                </div>
+            </div>
+
             
         </main>
     );
