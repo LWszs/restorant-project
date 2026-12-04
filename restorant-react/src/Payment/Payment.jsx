@@ -21,7 +21,7 @@ function Payment(){
 
     /* TYPE */
     const { orderType , mejaId } = useParams();
-    const [totalPrice , setTotalPrice] = useState(0);
+    const [totalPriceRingksan , setTotalPriceRingkasan] = useState(0);
     const [orderMeja1 , setOrderMeja1] = useState([]);
 
     /* NAVIGATE */
@@ -38,7 +38,7 @@ function Payment(){
     ];
 
     /* DATA ORDER */
-    const {mencari1OrderMeja , orderData, setRefreshOrder , loadingOrderCart} = useOrder();
+    const {mencari1OrderMeja , orderData, setRefreshOrder , loadingOrderCart , setRefresh , totalPrice} = useOrder();
     const {mencari1DataMeja , loadingMeja , setRefreshMeja} = useMeja();
 
     /* STATE PEMBAYARAN */
@@ -104,10 +104,10 @@ function Payment(){
         setOrderMeja1(orderMeja);
 
         if (orderType === "DineIn"){
-            setTotalPrice(orderMeja[0].orders_totalPrice);
+            setTotalPriceRingkasan(orderMeja[0].orders_totalPrice);
         }
         else{
-            setTotalPrice(orderData[0]?.total_price);
+            setTotalPriceRingkasan(totalPrice);
         }
 
         if (orderType !== "DineIn" && orderType !== "TakeAway"){
@@ -161,8 +161,13 @@ function Payment(){
             setPaymentBuffering(false);
             setRefreshMeja(prev => !prev);
             setRefreshOrder(prev => !prev);
+            setRefresh(prev => !prev);
             navigate("/");
-            toast.success(`Meja dengan id ${mejaId} Berhasil membayar`);
+            orderType === "DineIn" ? 
+                toast.success(`Meja dengan id ${mejaId} Berhasil membayar`)
+                :
+                toast.success(`Take Away dengan nama ${customerName} berhasil membayar`);
+            ;    
         }
         catch(error){
             console.log(error);
@@ -260,15 +265,17 @@ function Payment(){
                                 <p>Service Charge :</p>
                             </div>
                             <div>
-                                <p>{FormatLengkap(totalPrice)}</p>
-                                <p>{FormatLengkap((11 / 100) * totalPrice)}</p>
-                                <p>{FormatLengkap((5/100)*totalPrice)}</p>
+                                <p>{FormatLengkap(totalPriceRingksan)}</p>
+                                <p>{FormatLengkap((11 / 100) * totalPriceRingksan)}</p>
+                                <p>{FormatLengkap((5/100)*totalPriceRingksan)}</p>
                             </div>
                         </div>
                         <hr className='text-gray-300'/>
                         <div className='flex justify-between'>
                             <p>Total Price </p>
-                            <p>{FormatLengkap(totalPrice + ((11 / 100) * totalPrice) + ((5/100)*totalPrice))}</p>
+                            <p>
+                                {FormatLengkap(Number(totalPriceRingksan) + ((11 / 100) * totalPriceRingksan) + ((5/100)*totalPriceRingksan))}
+                                </p>
                         </div>
                         {pembayaran !== "Qris" && 
                             <button 
