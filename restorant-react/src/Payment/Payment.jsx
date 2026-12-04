@@ -17,6 +17,7 @@ function Payment(){
     /* STATE */
     const [paymentBuffering , setPaymentBuffering] = useState(false);
     const [buttonPrevent , setButtonPrevent] = useState(false);
+    const [customerName , setCustomerName] = useState('');
 
     /* TYPE */
     const { orderType , mejaId } = useParams();
@@ -130,15 +131,28 @@ function Payment(){
 
     async function membayar(){
         try{
-            setPaymentBuffering(true);
-            setButtonPrevent(true);
             if (orderType === "DineIn"){
+                    setPaymentBuffering(true);
+                    setButtonPrevent(true);
                     const bayarOrder = await axios.post("/api/order/payment/DineIn",{
                     mejaId : mejaId,
                     paymentMethod : pembayaran
                 });
             }
             else{
+                const isValid = /^[a-zA-Z\s]+$/.test(customerName.trim());
+                if (customerName.trim().length < 3) {
+                    toast.warning("Nama Customer Harus ada minimal 3 huruf untuk takeaway"); 
+                    return
+                };
+
+                if (!isValid){
+                    toast.warning("Nama Customer TIdak boleh ada Simbol");
+                    return
+                }
+
+                setPaymentBuffering(true);
+                setButtonPrevent(true);
                 const bayarOrder = await axios.post("/api/order/payment/TakeAway",{
                     mejaId : mejaId,
                     paymentMethod : pembayaran
@@ -175,6 +189,20 @@ function Payment(){
                     {orderType}
                 </p>
             </section>
+
+            {orderType === "TakeAway" && 
+                <section className={`${styleContainer}`}>
+                    <h2>Informasi Costumer</h2>
+                    <hr />
+                    <label htmlFor="namaCust" className='text-xs'>Nama Customer</label>
+                    <input 
+                        type="text" 
+                        className='bg-white border border-gray-300 rounded-sm p-1 text-md'
+                        placeholder='Input nama customer ...' value={customerName}
+                        onChange={(e) => setCustomerName(e.target.value)}
+                    />
+                </section>
+            }
 
             <section className={`${styleContainer} h-[40vh] min-h-0`}>
                 <h2>Rincian Pesanan</h2>
