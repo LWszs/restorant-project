@@ -202,8 +202,132 @@ orders.post('/api/order/payment/DineIn' , async(request,respond) => {
     }
 });
 
-/* orders.post('/api/order/payment/TakeAway', async(request , respond) =>{
+orders.post('/api/order/payment/TakeAway', async(request , respond) =>{
 
-}); */
+    /* DATA AWAL */
+    const connection = await pool.getConnection();
+    const {paymentMethod , namaCust} = request.body;
+    const employee_id = request.user.employee_id;
+
+    /* VALIDASI DATA */
+    if (paymentMethod !== "Qris" && paymentMethod !== "Card" && paymentMethod !== "Cash"){
+        return respond.sendStatus(400);
+    }
+
+    if (typeof(namaCust) !== "string" || namaCust.trim().length<= 0){
+        return respond.sendStatus(400);
+    }
+
+    const isValid = /^[a-zA-Z\s]+$/.test(namaCust.trim());
+    if (!(isValid)){
+        return respond.sendStatus(400);
+    }
+
+    try{
+        connection.beginTransaction();
+
+        /* MENGECEK ORDER DARI EMPLOYEE YAG LOGIN */
+        const querySelectOrderCart = `
+            SELECT * FROM ordercart_view 
+            WHERE orderCart_employee = ?
+        `;
+        const [dataOrderCart] = await connection.query(querySelectOrderCart , [employee_id]);
+        
+        /* MENGECEK APAKAH ADA ORDER CART*/
+        if (dataOrderCart.length <= 0) return respond.sendStatus(404);
+
+        /* MENGAMBIL TOTAL PRICE DARI SEMUA ORDER CART */
+
+        const queryTotalPriceOrder = `
+            SELECT (SUM(total_price)) AS totalPriceOrder 
+            FROM orderCart_view 
+            WHERE orderCart_employee = ?
+        `;
+        const [rawDataTotalPrice] = await connection.query(queryTotalPriceOrder , [employee_id]);
+        const totalPriceOrder = rawDataTotalPrice[0].totalPriceOrder;
+
+        /* INSERT KE ORDER */
+
+        const queryInsertOrder = `
+            INSERT INTO orders (
+                orders_type,
+                orders_customerName,
+                orders_employeeId,
+                orders_totalPrice,
+                orders_status
+            ) VALUES (?,?,?,?,?)
+        `;
+        const [orderId] = await connection.query(queryInsertOrder,[
+            "Take Away",
+            namaCust,
+            employee_id,
+            totalPriceOrder,
+            "Paid"
+        ]);
+
+        /* INSERT KE ORDER ITEMS */
+
+        const queryInsertOrderItems = `
+            INSERT INTO orderItems (
+                orderItems_ordersId,
+                orderItems_productId,
+                orderItems_price,
+                orderItems_quantity
+            ) VALUES ?
+        `;
+        const orderItems = dataOrderCart.map((order) => {
+            return [
+                orderId.insertId,
+                order.product_id,
+                order.product_price,
+                order.orderCart_quantity
+            ]
+        });
+        await connection.query(queryInsertOrderItems, [orderItems]);
+
+        /* INSERT KE HISTORY */
+        const queryInsertHistory = `
+            INSERT INTO orderHistory (
+                orderHistory_ordersId,
+                orderHistory_paymentMethod,
+                orderHistory_subtotal,
+                orderHistory_tax,
+                orderHistory_service,
+                orderHistory_confirmById
+            ) VALUES (?,?,?,?,?,?)
+        `;
+        const tax = (11/100) * totalPriceOrder;
+        const service = (5/100) * totalPriceOrder
+        await connection.query(queryInsertHistory, [
+            orderId.insertId,
+            paymentMethod,
+            totalPriceOrder,
+            tax,
+            service,
+            employee_id
+        ]);
+
+        /* HAPUS ORDER CART */
+
+        const queryDeleteOrderCart = `
+            DELETE FROM orderCart 
+            WHERE orderCart_employee = ?
+        `
+        await connection.query(queryDeleteOrderCart , [employee_id]);
+
+        /* SELESAI */
+
+        await connection.commit();        
+        return respond.sendStatus(200);
+    }
+    catch(error){
+        console.log(error);
+        await connection.rollback();
+        return respond.sendStatus(400);
+    }
+    finally{
+        connection.release();
+    }
+});
 
 export default orders;

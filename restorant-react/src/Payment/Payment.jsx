@@ -154,7 +154,6 @@ function Payment(){
                 setPaymentBuffering(true);
                 setButtonPrevent(true);
                 const bayarOrder = await axios.post("/api/order/payment/TakeAway",{
-                    mejaId : mejaId,
                     paymentMethod : pembayaran,
                     namaCust : customerName
                 });
