@@ -122,9 +122,19 @@ orders.get('/api/order/getOrder' , isAuthenticated , async(request , respond) =>
 });
 
 orders.post('/api/order/payment/DineIn' , async(request,respond) => {
-    const connection = await pool.getConnection();
-    const {mejaId , paymentMethod} = request.body;
+    let {mejaId , paymentMethod} = request.body;
+    mejaId = Number(mejaId);
     const employee_id = request.user.employee_id;
+
+    if (paymentMethod !== "Qris" && paymentMethod !== "Card" && paymentMethod !== "Cash"){
+        return respond.sendStatus(400);
+    }
+
+    if (typeof(mejaId) !== "number" || mejaId <= 0){
+        return respond.sendStatus(400);
+    }
+
+    const connection = await pool.getConnection();
     try{
         connection.beginTransaction();
 
