@@ -121,7 +121,7 @@ orders.get('/api/order/getOrder' , isAuthenticated , async(request , respond) =>
 
 });
 
-orders.post('/api/order/payment' , async(request,respond) => {
+orders.post('/api/order/payment/DineIn' , async(request,respond) => {
     const connection = await pool.getConnection();
     const {mejaId , paymentMethod} = request.body;
     const employee_id = request.user.employee_id;
@@ -191,5 +191,9 @@ orders.post('/api/order/payment' , async(request,respond) => {
         connection.release();
     }
 });
+
+/* orders.post('/api/order/payment/TakeAway', async(request , respond) =>{
+
+}); */
 
 export default orders;

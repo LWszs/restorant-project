@@ -1,4 +1,4 @@
-import { QrCode, CreditCard, Banknote , Loader2} from 'lucide-react';
+import { QrCode, CreditCard, Banknote , Loader2 , ArrowLeft} from 'lucide-react';
 import { useOrder } from "../DataContext/OrderContext";
 import PaymentQueue from "./PaymentQueue.jsx"
 import { useEffect, useState } from 'react';
@@ -132,10 +132,18 @@ function Payment(){
         try{
             setPaymentBuffering(true);
             setButtonPrevent(true);
-            const bayarOrder = await axios.post("/api/order/payment",{
-                mejaId : mejaId,
-                paymentMethod : pembayaran
-            });
+            if (orderType === "DineIn"){
+                    const bayarOrder = await axios.post("/api/order/payment/DineIn",{
+                    mejaId : mejaId,
+                    paymentMethod : pembayaran
+                });
+            }
+            else{
+                const bayarOrder = await axios.post("/api/order/payment/TakeAway",{
+                    mejaId : mejaId,
+                    paymentMethod : pembayaran
+                });
+            }
             setPaymentBuffering(false);
             setRefreshMeja(prev => !prev);
             setRefreshOrder(prev => !prev);
@@ -150,6 +158,23 @@ function Payment(){
 
     return(
         <main className="p-2 flex flex-col gap-2 font-bold">
+
+            <section className='flex justify-between items-center text-sm'>
+                <button 
+                    className='
+                        bg-black-green text-support 
+                        p-1 rounded-2xl px-2 flex items-center gap-2
+                    '
+                    onClick={() => navigate(-1)}
+                >
+                    <ArrowLeft className='w-4'/>
+                    Kembali
+                </button>
+                <p className='bg-gray-200 rounded-2xl p-1 px-2 flex items-center gap-2'>
+                    <span className='w-2 h-2 bg-green-400 block rounded-full'></span>
+                    {orderType}
+                </p>
+            </section>
 
             <section className={`${styleContainer} h-[40vh] min-h-0`}>
                 <h2>Rincian Pesanan</h2>
