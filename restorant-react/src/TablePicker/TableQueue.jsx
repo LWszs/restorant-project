@@ -16,7 +16,12 @@ function TableQueue({meja_id,meja_status,meja_lantai,meja_jumlahKursi,dataOrderM
                     ${namaMakananTerkahir === order.product_name ? "" : "border-b border-gray-300"}
                 `}
             >
-                <PaymentQueue {...order}/>
+                <PaymentQueue 
+                    quantity={order.orderItems_quantity}
+                    product_name={order.product_name}
+                    product_img={order.product_img}
+                    price={order.orderItems_price}
+                />
             </li>
         );
     });
