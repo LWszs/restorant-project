@@ -155,7 +155,8 @@ function Payment(){
                 setButtonPrevent(true);
                 const bayarOrder = await axios.post("/api/order/payment/TakeAway",{
                     mejaId : mejaId,
-                    paymentMethod : pembayaran
+                    paymentMethod : pembayaran,
+                    namaCust : customerName
                 });
             }
             setPaymentBuffering(false);
@@ -197,6 +198,7 @@ function Payment(){
                     <label htmlFor="namaCust" className='text-xs'>Nama Customer</label>
                     <input 
                         type="text" 
+                        id='namaCust'
                         className='bg-white border border-gray-300 rounded-sm p-1 text-md'
                         placeholder='Input nama customer ...' value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
