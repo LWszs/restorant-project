@@ -174,9 +174,9 @@ function Payment(){
     return(
         <main 
             className="
-                flex flex-col
-                items-center justify-center gap-2
-                min-h-[calc(100dvh-84px)]
+                flex flex-col gap-2
+                sm:justify-center sm:items-center
+                min-h-[calc(100dvh-84px)] p-2
             "
         >
             <div className='
