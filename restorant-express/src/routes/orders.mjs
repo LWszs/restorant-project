@@ -184,10 +184,10 @@ orders.post('/api/order/payment/DineIn' , async(request,respond) => {
         /* STATUS MEJA MENJADI KOSONG */
         const queryUpdateMeja = `
             UPDATE meja
-            SET meja_status = ?
+            SET meja_status = ? , meja_orderAt = ?
             WHERE meja_id = ?
         `;
-        await connection.query(queryUpdateMeja , ["Tersedia",mejaId]);
+        await connection.query(queryUpdateMeja , ["Tersedia",null,mejaId]);
 
         await connection.commit();
         return respond.sendStatus(200);
