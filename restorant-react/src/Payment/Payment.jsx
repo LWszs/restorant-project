@@ -16,19 +16,17 @@ function Payment(){
 
     /* STATE */
     const [paymentBuffering , setPaymentBuffering] = useState(false);
-    const [buttonPrevent , setButtonPrevent] = useState(false);
+    const [buttonPrevent , setButtonPrevent] = useState(true);
     const [customerName , setCustomerName] = useState('');
 
     /* TYPE */
     const { orderType , mejaId } = useParams();
     const [totalPriceRingksan , setTotalPriceRingkasan] = useState(0);
     const [orderMeja1 , setOrderMeja1] = useState([]);
+    const [qrValue , setQrValue] = useState("");
 
     /* NAVIGATE */
     const navigate = useNavigate();
-
-    /* QRVALUE */
-    const qrValue = `https://f2311hb0-5173.asse.devtunnels.ms/QrPayment/${mejaId}`;
 
     /* LIST OBJECT UNTUK DI RENDER */
     const listButtonPembayaran = [
@@ -42,7 +40,41 @@ function Payment(){
     const {mencari1DataMeja , loadingMeja , setRefreshMeja} = useMeja();
 
     /* STATE PEMBAYARAN */
-    const [pembayaran ,setPembayaran] = useState("Qris");
+    const [pembayaran ,setPembayaran] = useState("");
+
+    /* PERATURAN Nama tidak boleh ada simbol*/
+    const isValid = /^[a-zA-Z\s]+$/.test(customerName.trim());
+
+    /* FUNCTION CEK QRIS */
+    function cekQris(buttonLabel){
+        if (buttonLabel !== "Qris"){
+            setPembayaran(buttonLabel);
+            setButtonPrevent(false);
+        }
+
+        if (orderType === "DineIn"){
+            setQrValue(`https://f2311hb0-5173.asse.devtunnels.ms/QrPayment/DineIn/${mejaId}`);
+            setPembayaran(buttonLabel);
+        }
+
+        if (orderType === "TakeAway"){
+            
+            if (isValid && customerName.length>= 3){
+                setQrValue(`https://f2311hb0-5173.asse.devtunnels.ms/QrPayment/TakeAway/${customerName}`);
+                setPembayaran(buttonLabel);
+            }
+            else if (customerName.length < 3){
+                toast.warning("Customer Name minimal 3 huruf");
+            }
+            else if(!(isValid)){
+                toast.warning("Customer Name tidak boleh ada simbol");
+            }
+            else{
+                toast.warning("Error TOLONF DI DEBUG");
+            }
+        }
+
+    }
 
     /* RENDER LIST */
     const renderButtonPembayaran = listButtonPembayaran.map((button) =>{
@@ -57,7 +89,7 @@ function Payment(){
                         ${pembayaran === button.label ? "scale-110 outline-3 outline-offset-2 outline-green-700" : ""}
                     `}
                     onClick={() =>{
-                        setPembayaran(button.label);
+                        cekQris(button.label);
                     }}
                 >
                     <button.icon/>{button.label}
@@ -140,7 +172,6 @@ function Payment(){
                 });
             }
             else{
-                const isValid = /^[a-zA-Z\s]+$/.test(customerName.trim());
                 if (customerName.trim().length < 3) {
                     toast.warning("Nama Customer Harus ada minimal 3 huruf untuk takeaway"); 
                     return
@@ -277,7 +308,7 @@ function Payment(){
                                 {FormatLengkap(Number(totalPriceRingksan) + ((11 / 100) * totalPriceRingksan) + ((5/100)*totalPriceRingksan))}
                                 </p>
                         </div>
-                        {pembayaran !== "Qris" && 
+                        {["Card","Cash"].includes(pembayaran) && 
                             <button 
                                 className='
                                     bg-black-green text-white rounded-2xl p-3 mt-5

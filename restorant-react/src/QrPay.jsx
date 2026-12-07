@@ -1,9 +1,16 @@
+import { useParams } from "react-router-dom";
 
 function QrPay(){
 
-    <main>
-        
-    </main>
+    const {orderType , orderId} = useParams();  
+
+    return(
+
+        <main>
+
+        </main>
+
+    );
     
 }
 

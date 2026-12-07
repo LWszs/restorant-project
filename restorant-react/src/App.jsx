@@ -32,7 +32,7 @@ function App(){
 
         <Route path='/NotFound' element={<NotFound/>}/>
         <Route path='*' element={<NotFound/>}/>
-        <Route path='/QrPayment/:orderId' element={<QrPay/>}/>
+        <Route path='/QrPayment/:orderType/:orderId' element={<QrPay/>}/>
       </Routes>
     </>
 
