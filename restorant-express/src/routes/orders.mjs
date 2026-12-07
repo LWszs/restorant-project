@@ -330,4 +330,23 @@ orders.post('/api/order/payment/TakeAway', async(request , respond) =>{
     }
 });
 
+orders.get('/api/order/getOneOrder' , async(request,respond) =>{
+    try{
+        const {mejaId} = request.query;
+        const querySelectOrder = `
+            SELECT * FROM orderView
+            WHERE order_status = ? AND orders_mejaId = ?
+        `;
+        const [row] = await pool.query(querySelectOrder,[mejaId]);
+
+        if (row.length <= 0) return respond.sendStatus(404);
+
+        return respond.send(row).status(200);
+    }
+    catch(error){
+        console.log(error);
+        return respond.sendStatus(400);
+    }
+})
+
 export default orders;

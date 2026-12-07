@@ -94,4 +94,15 @@ employeeRouter.post('/api/employee/changePass', isAuthenticated, async(request,r
 
 })
 
+employeeRouter.post('/api/employee/getEmployeeId', isAuthenticated, async(request,respond) =>{
+    try{
+        const employee_id = request.user.employee_id;
+        respond.send(employee_id).status(200);
+    }
+    catch{
+        respond.sendStatus(400);
+    }
+
+});
+
 export default employeeRouter;

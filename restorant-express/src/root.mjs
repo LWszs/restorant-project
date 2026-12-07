@@ -28,6 +28,7 @@ const io = new Server (server , {
         credentials: true
     }
 });
+app.set('trust proxy', 1);
 app.set("io", io);
 const getFoodLimiter = rateLimit({
     windowMs: 60 * 1000,

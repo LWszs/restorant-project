@@ -1,14 +1,18 @@
-import EmployeeLayout from './Layout/EmployeeLayout.jsx';
-import InsideLayout from './Layout/InsideLayout.jsx';
-import TablePicker from './TablePicker/TablePicker.jsx';
-import Payment from "./Payment/Payment.jsx";
-import Login from './Login/Login.jsx';
-import Profile from './Profile.jsx';
 import {Routes,Route} from 'react-router-dom'
-import FoodOrder from './FoodOrder/FoodOrder.jsx';
-import NotFound from './NotFound.jsx';
-import QrPay from './QrPay.jsx';
 import { Toaster } from "sonner";
+import { lazy , Suspense } from 'react';
+
+const EmployeeLayout = lazy(() => import('./Layout/EmployeeLayout.jsx'));
+const InsideLayout = lazy(() => import('./Layout/InsideLayout.jsx'));
+
+const TablePicker = lazy(() => import('./TablePicker/TablePicker.jsx'));
+const Payment = lazy(() => import("./Payment/Payment.jsx"));
+const Login = lazy(() => import('./Login/Login.jsx'));
+const Profile = lazy(() => import('./Profile.jsx'));
+const FoodOrder = lazy(() => import('./FoodOrder/FoodOrder.jsx'));
+const NotFound = lazy(() => import('./NotFound.jsx'));
+const QrPay = lazy(() => import('./QrPay.jsx'));
+
 
 function App(){
 
@@ -17,23 +21,25 @@ function App(){
 
     <>
       <Toaster position='top-center' richColors/>
-      <Routes>
-        <Route path='/Login' element={<Login/>}/>
+      <Suspense fallback={<div>Loading...</div>}>
+        <Routes>
+          <Route path='/Login' element={<Login/>}/>
 
-        <Route element={<EmployeeLayout/>}>
-          <Route index element={<TablePicker/>}/>
-          <Route path='/FoodOrder' element={<FoodOrder/>}/>
-          <Route path='/Payment/:orderType/:mejaId?' element={<Payment/>}/>
-        </Route>
-        
-        <Route element={<InsideLayout/>}>
-          <Route path='/Profile' element={<Profile/>}/>
-        </Route>
+          <Route element={<EmployeeLayout/>}>
+            <Route index element={<TablePicker/>}/>
+            <Route path='/FoodOrder' element={<FoodOrder/>}/>
+            <Route path='/Payment/:orderType/:mejaId?' element={<Payment/>}/>
+          </Route>
+          
+          <Route element={<InsideLayout/>}>
+            <Route path='/Profile' element={<Profile/>}/>
+          </Route>
 
-        <Route path='/NotFound' element={<NotFound/>}/>
-        <Route path='*' element={<NotFound/>}/>
-        <Route path='/QrPayment/:orderType/:orderId' element={<QrPay/>}/>
-      </Routes>
+          <Route path='/NotFound' element={<NotFound/>}/>
+          <Route path='*' element={<NotFound/>}/>
+          <Route path='/QrPayment/:orderType/:orderId/:customerName?' element={<QrPay/>}/>
+        </Routes>
+      </Suspense>
     </>
 
   );

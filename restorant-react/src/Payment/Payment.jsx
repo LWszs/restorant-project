@@ -46,7 +46,7 @@ function Payment(){
     const isValid = /^[a-zA-Z\s]+$/.test(customerName.trim());
 
     /* FUNCTION CEK QRIS */
-    function cekQris(buttonLabel){
+    async function cekQris(buttonLabel){
         if (buttonLabel !== "Qris"){
             setPembayaran(buttonLabel);
             setButtonPrevent(false);
@@ -60,7 +60,9 @@ function Payment(){
         if (orderType === "TakeAway"){
             
             if (isValid && customerName.length>= 3){
-                setQrValue(`https://f2311hb0-5173.asse.devtunnels.ms/QrPayment/TakeAway/${customerName}`);
+                const employeeId = await axios.get("/api/employee/data");
+                const employee_id = employeeId.data.employee_id;
+                setQrValue(`https://f2311hb0-5173.asse.devtunnels.ms/QrPayment/TakeAway/${employee_id}/${customerName}`);
                 setPembayaran(buttonLabel);
             }
             else if (customerName.length < 3){

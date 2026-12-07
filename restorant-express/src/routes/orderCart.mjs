@@ -1,4 +1,4 @@
-import {Router} from 'express';
+import {request, Router} from 'express';
 import isAuthenticated from '../utils/middleware.mjs';
 import pool from '../db.mjs';
 import { Connection } from 'mysql2';
@@ -94,5 +94,24 @@ orderCart.get('/api/orderCart/getTotalPrice' , isAuthenticated , async(request,r
         return respond.sendStatus(400);
     }
 })
+
+orderCart.get('/api/orderCart/getEmployeeOrder', async(request,respond) =>{
+    try{
+        const {employeeId} = request.query;
+        const querySelect = `
+            SELECT * FROM orderCart_view 
+            WHERE orderCart_employee = ?
+        `;
+        const [row] = await pool.query(querySelect,[employeeId]);
+        
+        if (row.length <= 0) return respond.sendStatus(404);
+
+        return respond.send(row).status(200);
+    }
+    catch(error){
+        console.log(error);
+        return respond.sendStatus(400);
+    }
+});
 
 export default orderCart;
