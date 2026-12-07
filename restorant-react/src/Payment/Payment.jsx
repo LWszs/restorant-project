@@ -70,7 +70,7 @@ function Payment(){
                 toast.warning("Customer Name tidak boleh ada simbol");
             }
             else{
-                toast.warning("Error TOLONF DI DEBUG");
+                toast.warning("Error TOLONG DI DEBUG");
             }
         }
 
