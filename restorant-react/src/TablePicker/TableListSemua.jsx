@@ -37,7 +37,7 @@ function TableListSemua(){
 
     return(
 
-        <section className="bg-gray-100 shadow-2xl rounded-2xl m-2 p-2">
+        <section className="bg-gray-100 shadow-2xl rounded-2xl m-2 p-2 flex justify-center">
 
             <table className="text-sm">
 
