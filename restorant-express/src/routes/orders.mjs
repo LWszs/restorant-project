@@ -1,6 +1,7 @@
 import {response, Router} from 'express';
 import isAuthenticated from '../utils/middleware.mjs';
 import pool from '../db.mjs';
+import crypto from 'crypto';
 
 const orders = Router();
 
@@ -51,8 +52,12 @@ orders.post( '/api/order/orderAdd' , isAuthenticated , async(request , respond)=
                 orders_customerName,
                 orders_employeeId,
                 orders_totalPrice,
-                orders_status
-            ) VALUES (?,?,?,?,?,?)`;
+                orders_status,
+                orders_token
+            ) VALUES (?,?,?,?,?,?,?)
+        `;
+
+        const token = crypto.randomBytes(32).toString('hex');
 
         const [result] = await connection.query(queryInsertOrder,[
             typeMeja,
@@ -60,7 +65,8 @@ orders.post( '/api/order/orderAdd' , isAuthenticated , async(request , respond)=
             custName ?? null,
             employee_id,
             totalPrice,
-            "Pending"
+            "Pending",
+            token
         ]);
 
         const queryInsertOrderItems = `
@@ -329,24 +335,5 @@ orders.post('/api/order/payment/TakeAway', isAuthenticated ,async(request , resp
         connection.release();
     }
 });
-
-orders.get('/api/order/getOneOrder' , async(request,respond) =>{
-    try{
-        const {mejaId} = request.query;
-        const querySelectOrder = `
-            SELECT * FROM orderView
-            WHERE order_status = ? AND orders_mejaId = ?
-        `;
-        const [row] = await pool.query(querySelectOrder,["Pending",mejaId]);
-
-        if (row.length <= 0) return respond.sendStatus(404);
-
-        return respond.send(row).status(200);
-    }
-    catch(error){
-        console.log(error);
-        return respond.sendStatus(400);
-    }
-})
 
 export default orders;
