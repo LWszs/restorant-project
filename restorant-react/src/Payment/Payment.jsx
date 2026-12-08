@@ -53,7 +53,13 @@ function Payment(){
         }
 
         if (orderType === "DineIn"){
-            setQrValue(`https://f2311hb0-5173.asse.devtunnels.ms/QrPayment/DineIn/${mejaId}`);
+            const getToken = await axios.get("/api/order/getToken",{
+                params:{
+                    mejaId : mejaId
+                }
+            });
+            const token = getToken.data;
+            setQrValue(`https://f2311hb0-5173.asse.devtunnels.ms/QrPayment/DineIn/${token}`);
             setPembayaran(buttonLabel);
         }
 

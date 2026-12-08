@@ -1,4 +1,4 @@
-import {response, Router} from 'express';
+import {Router} from 'express';
 import isAuthenticated from '../utils/middleware.mjs';
 import pool from '../db.mjs';
 import crypto from 'crypto';
@@ -335,5 +335,49 @@ orders.post('/api/order/payment/TakeAway', isAuthenticated ,async(request , resp
         connection.release();
     }
 });
+
+orders.get('/api/order/getToken' , isAuthenticated , async(request,respond) =>{
+    try{
+        const {mejaId} = request.query;
+        
+        const querySelectOrder = `
+            SELECT * FROM orderview
+            WHERE orders_mejaId = ? AND orders_status = ?
+        `;
+        const [dataOrder] = await pool.query(querySelectOrder,[mejaId,"Pending"]);
+
+        if (dataOrder.length <= 0) return respond.sendStatus(404);
+
+        const token = dataOrder[0].orders_token;
+
+        return respond.send(token).status(200);
+
+    }
+    catch(error){
+        return respond.sendStatus(400);
+    }
+})
+
+orders.get('/api/order/getOneOrder', async(request,respond) =>{
+    try{
+        const {orderToken} = request.query;
+
+        if (orderToken.length < 32 ) return respond.sendStatus(404);
+
+        const querySelectOrder = `
+            SELECT * FROM orderview
+            WHERE orders_token = ?
+        `;
+        const [dataOrder] = await pool.query(querySelectOrder,[orderToken]);
+
+        if (dataOrder.length <= 0 ) return respond.sendStatus(404);
+
+        return respond.send(dataOrder).status(200);
+
+    }
+    catch{
+        return respond.sendStatus(400);
+    }
+})
 
 export default orders;

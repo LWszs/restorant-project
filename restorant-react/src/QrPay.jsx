@@ -7,7 +7,7 @@ import axios from "axios";
 function QrPay() {
 
     /* PARAMS AWAL */
-    const { orderType, orderId, customerName } = useParams();
+    const { orderType, orderToken, customerName } = useParams();
 
     /* DATA ORDER */
     const [dataOrder, setDataOrder] = useState([]);
@@ -43,9 +43,7 @@ function QrPay() {
 
                 try {
                     const dataOrder = await axios.get("/api/orderCart/getEmployeeOrder", {
-                        params: {
-                            employeeId: orderId
-                        }
+                        
                     });
                     setDataOrder(dataOrder.data);    
                     setTotalPrice(hitungTotal(dataOrder.data));
@@ -58,14 +56,17 @@ function QrPay() {
             else if (orderType === "DineIn") {
                 try {
                     const dataOrder = await axios.get("/api/order/getOneOrder", {
-                        params: {
-                            mejaId: orderId
+                        params:{
+                            orderToken : orderToken
                         }
                     });
                     setDataOrder(dataOrder.data);
+                    setTotalPrice(dataOrder.data[0].orders_totalPrice);
                 }
                 catch (error) {
-                    console.log(error);
+                    if (error.response?.status === 404){
+                        navigate('/NotFound');
+                    }
                 }
             }
             /* BUKAN DINE IN DAN TAKE AWAY */
@@ -85,6 +86,15 @@ function QrPay() {
             </li>
         );
     });
+
+    const renderOrderDineIn = dataOrder.map((order) => {
+        return(
+            <li key={order.orderItems_id} className="flex justify-between">
+                <p>{order.orderItems_quantity}x {order.product_name}</p>
+                <p>{FormatLengkap(order.orderItems_price)}</p>
+            </li>
+        );
+    })
 
     return (
         <div
@@ -131,7 +141,7 @@ function QrPay() {
 
                 <section className="min-h-[20dvh] max-h-[30dvh] overflow-auto p-2 rounded-2xl">
                     <ul>
-                        {renderOrder}
+                        {orderType === "DineIn" ? renderOrderDineIn : ""}
                     </ul>
                 </section>
 
