@@ -121,7 +121,7 @@ orders.get('/api/order/getOrder' , isAuthenticated , async(request , respond) =>
 
 });
 
-orders.post('/api/order/payment/DineIn' , async(request,respond) => {
+orders.post('/api/order/payment/DineIn' , isAuthenticated ,async(request,respond) => {
     let {mejaId , paymentMethod} = request.body;
     mejaId = Number(mejaId);
     const employee_id = request.user.employee_id;
@@ -202,7 +202,7 @@ orders.post('/api/order/payment/DineIn' , async(request,respond) => {
     }
 });
 
-orders.post('/api/order/payment/TakeAway', async(request , respond) =>{
+orders.post('/api/order/payment/TakeAway', isAuthenticated ,async(request , respond) =>{
 
     /* DATA AWAL */
     const connection = await pool.getConnection();
@@ -337,7 +337,7 @@ orders.get('/api/order/getOneOrder' , async(request,respond) =>{
             SELECT * FROM orderView
             WHERE order_status = ? AND orders_mejaId = ?
         `;
-        const [row] = await pool.query(querySelectOrder,[mejaId]);
+        const [row] = await pool.query(querySelectOrder,["Pending",mejaId]);
 
         if (row.length <= 0) return respond.sendStatus(404);
 
